@@ -26,6 +26,8 @@ export * from "./label.js";
 export * from "./loading.js";
 export * from "./message.js";
 export * from "./meta.js";
+export * from "./person-avatar.js";
+export * from "./person-row.js";
 export * from "./popover.js";
 export * from "./section.js";
 export * from "./segmented.js";
