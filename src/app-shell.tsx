@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
@@ -27,7 +29,7 @@ type AppShellItem = {
   active?: boolean
   /** A count or a dot, next to the label in the sidebar and on the icon in the tab bar. */
   badge?: React.ReactNode
-  /** `false`: only in the sidebar (and the phone's "More" panel), not in the tab bar. */
+  /** `false`: only in the sidebar (and the phone's "More" panel), not in the tab bar. Keep 4 or 5 tabs on it. */
   tab?: boolean
 }
 
@@ -40,8 +42,9 @@ const defaultRenderLink: AppShellRenderLink = (item, children) => <a href={item.
 
 /**
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
- * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` the
- * content is padded for the tab bar; `--tab-bar-height` (0 from `md`) lets fixed bars sit above it.
+ * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` a
+ * spacer after the content keeps it clear of the tab bar; `--tab-bar-height` (theme.css, 0 from `md`) lets fixed bars
+ * sit above it.
  */
 function AppShell({
   nav,
@@ -70,8 +73,8 @@ function AppShell({
   const tabs = items.filter((item) => item.tab !== false)
   const more = tabs.length < items.length || !!header || !!footer
   return (
-    <SidebarProvider className="[--tab-bar-height:0px] max-md:[--tab-bar-height:calc(--spacing(16)+env(safe-area-inset-bottom))]">
-      <Sidebar variant={variant}>
+    <SidebarProvider>
+      <Sidebar variant={variant} mobileTitle={moreLabel}>
         {header && <SidebarHeader>{header}</SidebarHeader>}
         <SidebarContent>
           {nav.map((group, i) => (
@@ -89,8 +92,13 @@ function AppShell({
         </SidebarContent>
         {footer && <SidebarFooter>{footer}</SidebarFooter>}
       </Sidebar>
-      <SidebarInset className={cn("max-md:pb-(--tab-bar-height)", className)}>{children}</SidebarInset>
-      <TabBar tabs={tabs} renderLink={renderLink} moreLabel={more ? moreLabel : undefined} />
+      <SidebarInset className={className}>
+        {children}
+        <div aria-hidden className="h-(--tab-bar-height) shrink-0 md:hidden" />
+      </SidebarInset>
+      {(tabs.length > 0 || more) && (
+        <TabBar tabs={tabs} renderLink={renderLink} moreLabel={more ? moreLabel : undefined} />
+      )}
     </SidebarProvider>
   )
 }
@@ -175,6 +183,7 @@ function TabBar({
             <button
               type="button"
               className={tabClass}
+              aria-haspopup="dialog"
               aria-expanded={openMobile}
               onClick={() => setOpenMobile(true)}
             >

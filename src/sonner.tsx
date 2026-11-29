@@ -7,8 +7,8 @@ import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon
 import { useIsMobile } from "./use-mobile.js"
 
 /**
- * Top-center, at the bottom on a phone, where the header's actions would be under it. An app with a bottom bar
- * lifts it above that bar: `mobileOffset={{ bottom: "calc(env(safe-area-inset-bottom) + <bar height>)" }}`.
+ * Top-center, at the bottom on a phone, where the header's actions would be under it, above `AppShell`'s tab bar. An
+ * app with another bottom bar lifts it above that bar: `mobileOffset={{ bottom: "calc(<bar height> + 16px)" }}`.
  */
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
@@ -19,7 +19,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       position={phone ? "bottom-center" : "top-center"}
-      mobileOffset={{ bottom: "calc(env(safe-area-inset-bottom) + 16px)" }}
+      mobileOffset={{ bottom: "calc(max(var(--tab-bar-height, 0px), env(safe-area-inset-bottom)) + 16px)" }}
       icons={{
         success: (
           <CircleCheckIcon className="size-4" />
