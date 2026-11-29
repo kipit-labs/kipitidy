@@ -31,6 +31,7 @@ export * from "./page-header.js";
 export * from "./person-avatar.js";
 export * from "./person-row.js";
 export * from "./popover.js";
+export * from "./responsive-sheet.js";
 export * from "./section.js";
 export * from "./segmented.js";
 export * from "./select.js";
