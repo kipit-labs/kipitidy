@@ -59,7 +59,13 @@
     "Message": "../groups/feedback.md",
     "Popover": "../groups/overlays.md",
     "ConfirmDialog": "../groups/overlays.md",
-    "DangerZone": "../groups/layout.md"
+    "DangerZone": "../groups/layout.md",
+    "Table": "../groups/layout.md",
+    "Badge": "../groups/feedback.md",
+    "PageHeader": "../groups/layout.md",
+    "LinkCard": "../groups/navigation.md",
+    "AppShell": "../groups/navigation.md",
+    "ResponsiveSheet": "../groups/overlays.md"
   },
   "componentSrcMap": {
     "AlertDialogAction": null,
@@ -148,6 +154,13 @@
     "PopoverHeader": null,
     "PopoverTitle": null,
     "PopoverTrigger": null,
+    "ResponsiveSheetClose": null,
+    "ResponsiveSheetContent": null,
+    "ResponsiveSheetDescription": null,
+    "ResponsiveSheetFooter": null,
+    "ResponsiveSheetHeader": null,
+    "ResponsiveSheetTitle": null,
+    "ResponsiveSheetTrigger": null,
     "SegmentedItem": null,
     "SelectContent": null,
     "SelectGroup": null,
@@ -188,6 +201,13 @@
     "SidebarSeparator": null,
     "SidebarTrigger": null,
     "StepNode": null,
+    "TableBody": null,
+    "TableCaption": null,
+    "TableCell": null,
+    "TableFooter": null,
+    "TableHead": null,
+    "TableHeader": null,
+    "TableRow": null,
     "TabsContent": null,
     "TabsList": null,
     "TabsTrigger": null,
@@ -265,6 +285,20 @@
       "cardMode": "column"
     },
     "DangerZone": {
+      "cardMode": "column"
+    },
+    "ResponsiveSheet": {
+      "cardMode": "single",
+      "viewport": "720x420"
+    },
+    "AppShell": {
+      "cardMode": "single",
+      "viewport": "900x460"
+    },
+    "Table": {
+      "cardMode": "column"
+    },
+    "PageHeader": {
       "cardMode": "column"
     }
   },
