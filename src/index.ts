@@ -25,6 +25,7 @@ export * from "./icon-tile.js";
 export * from "./input-group.js";
 export * from "./input.js";
 export * from "./label.js";
+export * from "./link-card.js";
 export * from "./loading.js";
 export * from "./message.js";
 export * from "./meta.js";
