@@ -150,6 +150,17 @@
     }
 }
 
+/* AppShell: the phone tab bar's height (h-16 + its border + the home indicator), for the content's spacer, the
+   toasts and the app's own fixed bars (`bottom-(--tab-bar-height)`). 0 from md, unset without a tab bar. */
+:root:has([data-slot="app-shell-tab-bar"]) {
+  --tab-bar-height: 0px;
+}
+@media (width < 48rem) {
+  :root:has([data-slot="app-shell-tab-bar"]) {
+    --tab-bar-height: calc(4rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+
 /* Toasts: tinted by type with an accent bar and a colored icon/title; descriptions read as secondary text. */
 [data-sonner-toaster] [data-sonner-toast] {
   --tone: var(--muted-foreground);
