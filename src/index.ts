@@ -1,5 +1,6 @@
 export * from "./alert-dialog.js";
 export * from "./avatar.js";
+export * from "./badge.js";
 export * from "./breadcrumb.js";
 export * from "./bubble.js";
 export * from "./button.js";
