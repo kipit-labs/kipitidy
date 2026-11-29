@@ -1,6 +1,8 @@
 /* kipitidy theme: import it after tailwindcss. */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* PersonAvatar: the blobatar hover animation. */
+@import "blobatar/motion.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/geist-mono";

@@ -34,9 +34,11 @@
     "design:build": "node .design-sync/build-pkg.mjs"
   },
   "dependencies": {
+    "@blobatar/react": "^2.7.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
+    "blobatar": "^2.7.0",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.4.0",
