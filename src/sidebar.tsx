@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -10,7 +12,6 @@ import { Separator } from "./separator.js"
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
 } from "./sheet.js"
@@ -153,13 +154,18 @@ function Sidebar({
   className,
   children,
   dir,
+  mobileTitle = "Sidebar",
   ...props
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right"
   variant?: "sidebar" | "floating" | "inset"
   collapsible?: "offcanvas" | "icon" | "none"
+  /** The phone sheet's name for screen readers. */
+  mobileTitle?: string
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  // The phone sheet has no Radix trigger, so it gives focus back to whatever opened it by hand.
+  const opener = React.useRef<HTMLElement | null>(null)
 
   if (collapsible === "none") {
     return (
@@ -191,10 +197,17 @@ function Sidebar({
             } as React.CSSProperties
           }
           side={side}
+          aria-describedby={undefined}
+          onOpenAutoFocus={() => {
+            opener.current = document.activeElement as HTMLElement | null
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            opener.current?.focus()
+          }}
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+            <SheetTitle>{mobileTitle}</SheetTitle>
           </SheetHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
