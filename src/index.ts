@@ -42,6 +42,7 @@ export * from "./spinner.js";
 export * from "./stat-card.js";
 export * from "./stepper.js";
 export * from "./switch.js";
+export * from "./table.js";
 export * from "./tabs.js";
 export * from "./textarea.js";
 export * from "./toggle.js";
