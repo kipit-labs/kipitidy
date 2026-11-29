@@ -1,4 +1,5 @@
 export * from "./alert-dialog.js";
+export * from "./app-shell.js";
 export * from "./avatar.js";
 export * from "./badge.js";
 export * from "./breadcrumb.js";
