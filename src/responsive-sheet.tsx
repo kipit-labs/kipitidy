@@ -42,7 +42,7 @@ function ResponsiveSheetContent({
         data-slot="responsive-sheet-content"
         data-desktop={desktop}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 overflow-y-auto bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+          "fixed z-50 flex flex-col overflow-hidden bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           // Phone: bottom sheet, clear of the home indicator.
           "max-md:inset-x-0 max-md:bottom-0 max-md:max-h-[90svh] max-md:rounded-t-2xl max-md:border-t max-md:pb-[env(safe-area-inset-bottom)] max-md:duration-200 max-md:data-open:slide-in-from-bottom-10 max-md:data-closed:slide-out-to-bottom-10",
           // From md: centred dialog.
@@ -53,10 +53,11 @@ function ResponsiveSheetContent({
         )}
         {...props}
       >
-        {children}
+        {/* The body scrolls, not the content, so the close button stays in view on a long sheet. */}
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">{children}</div>
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="responsive-sheet-close" asChild>
-            <Button variant="ghost" className="absolute top-3 right-3" size="icon-sm">
+            <Button variant="ghost" className="absolute top-3 right-3 bg-popover" size="icon-sm">
               <XIcon />
               <span className="sr-only">Close</span>
             </Button>
