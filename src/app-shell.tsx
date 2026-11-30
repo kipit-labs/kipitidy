@@ -27,10 +27,11 @@ type AppShellItem = {
   label: string
   icon: React.ComponentType<{ className?: string }>
   href: string
-  /** This page, or the section holding it: highlights the tab (e.g. "Workout" on the workout history page). */
+  /** This page, or the section holding it: highlighted in the sidebar and the tab bar (e.g. "History" on one workout's
+   * page). Announced as the current item (`aria-current="true"`), not the page. */
   active?: boolean
-  /** Exactly this page: highlighted in the sidebar and announced as current (`aria-current="page"`). Defaults to
-   * `active`; set it apart when a tab stands for a whole section, so only the page's own link is current. */
+  /** Exactly this page: highlighted, and announced as the current page (`aria-current="page"`). Defaults to `active`;
+   * pass `false` on a section's item when you're on a page under it, so only the page's own link is the page. */
   current?: boolean
   /** A count or a dot, next to the label in the sidebar and on the icon in the tab bar. */
   badge?: React.ReactNode
@@ -44,17 +45,18 @@ type AppShellGroup = { label?: React.ReactNode; items: AppShellItem[] }
 
 /**
  * Renders one nav link with the app's router; spread nothing, the shell styles it through `Slot`. Prefer `Link` over
- * `NavLink`: NavLink sets `aria-current` from its own URL match. The shell passes `aria-current="false"` to links that
- * aren't `current`, so a NavLink matching a whole section is never announced as the page, but a `current` NavLink is
- * only announced when its URL matches too.
+ * `NavLink`: NavLink sets `aria-current` from its own URL match. The shell passes `aria-current` "true" or "false" to
+ * links that aren't `current`, so a NavLink matching a whole section is never announced as the page, but a `current`
+ * NavLink is only announced when its URL matches too.
  */
 type AppShellRenderLink = (item: AppShellItem, children: React.ReactNode) => React.ReactElement
 
 const defaultRenderLink: AppShellRenderLink = (item, children) => <a href={item.href}>{children}</a>
 
 const isCurrent = (item: AppShellItem) => item.current ?? item.active
+const isHighlighted = (item: AppShellItem) => !!(item.active || isCurrent(item))
 // "false" rather than undefined: a NavLink renders a missing aria-current as "page" when its URL matches.
-const ariaCurrent = (item: AppShellItem) => (isCurrent(item) ? "page" : "false") as "page" | "false"
+const ariaCurrent = (item: AppShellItem) => (isCurrent(item) ? "page" : item.active ? "true" : "false") as "page" | "true" | "false"
 
 /** The badge's text inside the link, so it is part of the link's name; the visible badge is hidden from readers. */
 function BadgeText({ item }: { item: AppShellItem }) {
@@ -178,7 +180,7 @@ function SidebarNavItem({ item, renderLink }: { item: AppShellItem; renderLink: 
     <SidebarMenuItem>
       <SidebarMenuButton
         asChild
-        isActive={isCurrent(item)}
+        isActive={isHighlighted(item)}
         tooltip={item.label}
         aria-current={ariaCurrent(item)}
         onClick={() => setOpenMobile(false)}
@@ -236,7 +238,7 @@ function TabBar({
             <li key={item.href} className="min-w-0 flex-1">
               <Slot.Root
                 className={tabClass}
-                data-active={item.active || isCurrent(item) || undefined}
+                data-active={isHighlighted(item) || undefined}
                 aria-current={ariaCurrent(item)}
               >
                 {renderLink(
