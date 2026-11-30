@@ -26,9 +26,15 @@ type AppShellItem = {
   label: string
   icon: React.ComponentType<{ className?: string }>
   href: string
+  /** This page, or the section holding it: highlights the tab (e.g. "Workout" on the workout history page). */
   active?: boolean
+  /** Exactly this page: highlighted in the sidebar and announced as current (`aria-current="page"`). Defaults to
+   * `active`; set it apart when a tab stands for a whole section, so only the page's own link is current. */
+  current?: boolean
   /** A count or a dot, next to the label in the sidebar and on the icon in the tab bar. */
   badge?: React.ReactNode
+  /** The badge for screen readers, read after the label (e.g. "3 requests"). Defaults to a string or number badge. */
+  badgeLabel?: string
   /** `false`: only in the sidebar (and the phone's "More" panel), not in the tab bar. Keep 4 or 5 tabs on it. */
   tab?: boolean
 }
@@ -40,11 +46,19 @@ type AppShellRenderLink = (item: AppShellItem, children: React.ReactNode) => Rea
 
 const defaultRenderLink: AppShellRenderLink = (item, children) => <a href={item.href}>{children}</a>
 
+const isCurrent = (item: AppShellItem) => item.current ?? item.active
+
+/** The badge's text inside the link, so it is part of the link's name; the visible badge is hidden from readers. */
+function BadgeText({ item }: { item: AppShellItem }) {
+  const label = item.badgeLabel ?? (typeof item.badge === "string" || typeof item.badge === "number" ? String(item.badge) : undefined)
+  return label ? <span className="sr-only"> ({label})</span> : null
+}
+
 /**
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
  * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` a
  * spacer after the content keeps it clear of the tab bar; `--tab-bar-height` (theme.css, 0 from `md`) lets fixed bars
- * sit above it.
+ * sit above it. A "Skip to content" link comes first, and the nav is one `<nav>` landmark at each breakpoint.
  */
 function AppShell({
   nav,
@@ -52,6 +66,8 @@ function AppShell({
   header,
   footer,
   moreLabel = "More",
+  navLabel = "Main",
+  skipLabel = "Skip to content",
   variant = "inset",
   className,
   children,
@@ -64,6 +80,9 @@ function AppShell({
   /** Account menu and the like, at the bottom of the sidebar. */
   footer?: React.ReactNode
   moreLabel?: string
+  /** The nav landmark's name, in the sidebar, the tab bar and the "More" sheet. */
+  navLabel?: string
+  skipLabel?: string
   variant?: React.ComponentProps<typeof Sidebar>["variant"]
   /** On the content (`SidebarInset`), e.g. its height and scrolling. */
   className?: string
@@ -72,32 +91,46 @@ function AppShell({
   const items = nav.flatMap((group) => group.items)
   const tabs = items.filter((item) => item.tab !== false)
   const more = tabs.length < items.length || !!header || !!footer
+  const mainId = React.useId()
   return (
     <SidebarProvider>
+      <a
+        href={`#${mainId}`}
+        onClick={(event) => {
+          // Focus rather than follow the hash, which a hash router would read as a route.
+          event.preventDefault()
+          document.getElementById(mainId)?.focus()
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-md focus:ring-3 focus:ring-ring/50 focus:outline-none"
+      >
+        {skipLabel}
+      </a>
       <Sidebar variant={variant} mobileTitle={moreLabel}>
         {header && <SidebarHeader>{header}</SidebarHeader>}
         <SidebarContent>
-          {nav.map((group, i) => (
-            <SidebarGroup key={i}>
-              {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {group.items.map((item) => (
-                    <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))}
+          <nav aria-label={navLabel}>
+            {nav.map((group, i) => (
+              <SidebarGroup key={i}>
+                {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {group.items.map((item) => (
+                      <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            ))}
+          </nav>
         </SidebarContent>
         {footer && <SidebarFooter>{footer}</SidebarFooter>}
       </Sidebar>
-      <SidebarInset className={className}>
+      <SidebarInset id={mainId} tabIndex={-1} className={cn("outline-none", className)}>
         {children}
         <div aria-hidden className="h-(--tab-bar-height) shrink-0 md:hidden" />
       </SidebarInset>
       {(tabs.length > 0 || more) && (
-        <TabBar tabs={tabs} renderLink={renderLink} moreLabel={more ? moreLabel : undefined} />
+        <TabBar tabs={tabs} renderLink={renderLink} navLabel={navLabel} moreLabel={more ? moreLabel : undefined} />
       )}
     </SidebarProvider>
   )
@@ -110,20 +143,23 @@ function SidebarNavItem({ item, renderLink }: { item: AppShellItem; renderLink: 
     <SidebarMenuItem>
       <SidebarMenuButton
         asChild
-        isActive={item.active}
+        isActive={isCurrent(item)}
         tooltip={item.label}
-        aria-current={item.active ? "page" : undefined}
+        aria-current={isCurrent(item) ? "page" : undefined}
         onClick={() => setOpenMobile(false)}
       >
         {renderLink(
           item,
           <>
             <Icon />
-            <span>{item.label}</span>
+            <span>
+              {item.label}
+              <BadgeText item={item} />
+            </span>
           </>
         )}
       </SidebarMenuButton>
-      {item.badge != null && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
+      {item.badge != null && <SidebarMenuBadge aria-hidden>{item.badge}</SidebarMenuBadge>}
     </SidebarMenuItem>
   )
 }
@@ -134,16 +170,19 @@ const tabClass =
 function TabBar({
   tabs,
   renderLink,
+  navLabel,
   moreLabel,
 }: {
   tabs: AppShellItem[]
   renderLink: AppShellRenderLink
+  navLabel: string
   moreLabel?: string
 }) {
   const { openMobile, setOpenMobile } = useSidebar()
   return (
     <nav
       data-slot="app-shell-tab-bar"
+      aria-label={navLabel}
       className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="mx-auto flex max-w-lg">
@@ -154,15 +193,19 @@ function TabBar({
               <Slot.Root
                 className={tabClass}
                 data-active={item.active || undefined}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={isCurrent(item) ? "page" : undefined}
               >
                 {renderLink(
                   item,
                   <>
                     <Icon aria-hidden />
-                    <span className="max-w-full truncate px-1">{item.label}</span>
+                    <span className="max-w-full truncate px-1">
+                      {item.label}
+                      <BadgeText item={item} />
+                    </span>
                     {item.badge != null && (
                       <span
+                        aria-hidden
                         className={cn(
                           "absolute top-2 left-1/2 ml-1.5 flex items-center justify-center",
                           (typeof item.badge === "string" || typeof item.badge === "number") &&
