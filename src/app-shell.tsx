@@ -54,6 +54,19 @@ function BadgeText({ item }: { item: AppShellItem }) {
   return label ? <span className="sr-only"> ({label})</span> : null
 }
 
+// Icon-only sidebar between md and lg, expanded from lg; the user's toggle holds until the breakpoint changes.
+const LG = "(min-width: 64rem)"
+function useLg() {
+  const [lg, setLg] = React.useState(() => typeof window === "undefined" || window.matchMedia(LG).matches)
+  React.useEffect(() => {
+    const mql = window.matchMedia(LG)
+    const onChange = () => setLg(mql.matches)
+    mql.addEventListener("change", onChange)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
+  return lg
+}
+
 /**
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
  * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` a
@@ -69,6 +82,7 @@ function AppShell({
   navLabel = "Main",
   skipLabel = "Skip to content",
   variant = "inset",
+  collapse,
   className,
   children,
 }: {
@@ -84,6 +98,8 @@ function AppShell({
   navLabel?: string
   skipLabel?: string
   variant?: React.ComponentProps<typeof Sidebar>["variant"]
+  /** `"md"`: the sidebar shows icons only (labels in tooltips) from `md`, and expands from `lg`. */
+  collapse?: "md"
   /** On the content (`SidebarInset`), e.g. its height and scrolling. */
   className?: string
   children?: React.ReactNode
@@ -92,8 +108,11 @@ function AppShell({
   const tabs = items.filter((item) => item.tab !== false)
   const more = tabs.length < items.length || !!header || !!footer
   const mainId = React.useId()
+  const lg = useLg()
+  const [open, setOpen] = React.useState(lg)
+  React.useEffect(() => setOpen(lg), [lg])
   return (
-    <SidebarProvider>
+    <SidebarProvider {...(collapse && { open, onOpenChange: setOpen })}>
       <a
         href={`#${mainId}`}
         onClick={(event) => {
@@ -105,8 +124,9 @@ function AppShell({
       >
         {skipLabel}
       </a>
-      <Sidebar variant={variant} mobileTitle={moreLabel}>
-        {header && <SidebarHeader>{header}</SidebarHeader>}
+      <Sidebar variant={variant} collapsible={collapse ? "icon" : undefined} mobileTitle={moreLabel}>
+        {/* Icon mode: the app's brand and footer are clipped to the rail rather than spilling over the content. */}
+        {header && <SidebarHeader className="group-data-[collapsible=icon]:overflow-hidden">{header}</SidebarHeader>}
         <SidebarContent>
           <nav aria-label={navLabel}>
             {nav.map((group, i) => (
@@ -123,7 +143,7 @@ function AppShell({
             ))}
           </nav>
         </SidebarContent>
-        {footer && <SidebarFooter>{footer}</SidebarFooter>}
+        {footer && <SidebarFooter className="group-data-[collapsible=icon]:overflow-hidden">{footer}</SidebarFooter>}
       </Sidebar>
       <SidebarInset id={mainId} tabIndex={-1} className={cn("outline-none", className)}>
         {children}
@@ -159,7 +179,16 @@ function SidebarNavItem({ item, renderLink }: { item: AppShellItem; renderLink: 
           </>
         )}
       </SidebarMenuButton>
-      {item.badge != null && <SidebarMenuBadge aria-hidden>{item.badge}</SidebarMenuBadge>}
+      {item.badge != null && (
+        <>
+          <SidebarMenuBadge aria-hidden>{item.badge}</SidebarMenuBadge>
+          {/* Icon mode hides the badge: a dot on the icon says there is one. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-1 left-6 hidden size-2 rounded-full bg-primary group-data-[collapsible=icon]:block"
+          />
+        </>
+      )}
     </SidebarMenuItem>
   )
 }
