@@ -55,17 +55,19 @@ function BadgeText({ item }: { item: AppShellItem }) {
 }
 
 // Icon-only sidebar between md and lg, expanded from lg; the user's toggle holds until the breakpoint changes.
+// Expanded on the server and while hydrating, so server and client markup match.
 const LG = "(min-width: 64rem)"
-function useLg() {
-  const [lg, setLg] = React.useState(() => typeof window === "undefined" || window.matchMedia(LG).matches)
-  React.useEffect(() => {
-    const mql = window.matchMedia(LG)
-    const onChange = () => setLg(mql.matches)
-    mql.addEventListener("change", onChange)
-    return () => mql.removeEventListener("change", onChange)
-  }, [])
-  return lg
+function subscribeLg(onChange: () => void) {
+  const mql = window.matchMedia(LG)
+  mql.addEventListener("change", onChange)
+  return () => mql.removeEventListener("change", onChange)
 }
+const useLg = () =>
+  React.useSyncExternalStore(
+    subscribeLg,
+    () => window.matchMedia(LG).matches,
+    () => true
+  )
 
 /**
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
