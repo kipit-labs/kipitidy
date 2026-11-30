@@ -21,6 +21,7 @@ import {
   SidebarProvider,
   useSidebar,
 } from "./sidebar.js"
+import { TooltipProvider } from "./tooltip.js"
 
 type AppShellItem = {
   label: string
@@ -41,15 +42,23 @@ type AppShellItem = {
 
 type AppShellGroup = { label?: React.ReactNode; items: AppShellItem[] }
 
-/** Renders one nav link with the app's router; spread nothing, the shell styles it through `Slot`. */
+/**
+ * Renders one nav link with the app's router; spread nothing, the shell styles it through `Slot`. Prefer `Link` over
+ * `NavLink`: NavLink sets `aria-current` from its own URL match. The shell passes `aria-current="false"` to links that
+ * aren't `current`, so a NavLink matching a whole section is never announced as the page, but a `current` NavLink is
+ * only announced when its URL matches too.
+ */
 type AppShellRenderLink = (item: AppShellItem, children: React.ReactNode) => React.ReactElement
 
 const defaultRenderLink: AppShellRenderLink = (item, children) => <a href={item.href}>{children}</a>
 
 const isCurrent = (item: AppShellItem) => item.current ?? item.active
+// "false" rather than undefined: a NavLink renders a missing aria-current as "page" when its URL matches.
+const ariaCurrent = (item: AppShellItem) => (isCurrent(item) ? "page" : "false") as "page" | "false"
 
 /** The badge's text inside the link, so it is part of the link's name; the visible badge is hidden from readers. */
 function BadgeText({ item }: { item: AppShellItem }) {
+  if (item.badge == null) return null
   const label = item.badgeLabel ?? (typeof item.badge === "string" || typeof item.badge === "number" ? String(item.badge) : undefined)
   return label ? <span className="sr-only"> ({label})</span> : null
 }
@@ -73,7 +82,8 @@ const useLg = () =>
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
  * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` a
  * spacer after the content keeps it clear of the tab bar; `--tab-bar-height` (theme.css, 0 from `md`) lets fixed bars
- * sit above it. A "Skip to content" link comes first, and the nav is one `<nav>` landmark at each breakpoint.
+ * sit above it. A "Skip to content" link comes first, and the nav is one `<nav>` landmark at each breakpoint. The
+ * sidebar has its own `TooltipProvider` for the icon rail's labels.
  */
 function AppShell({
   nav,
@@ -89,7 +99,8 @@ function AppShell({
   children,
 }: {
   nav: AppShellGroup[]
-  /** E.g. `(item, children) => <NavLink to={item.href}>{children}</NavLink>`. Default: a plain `<a href>`. */
+  /** E.g. `(item, children) => <Link to={item.href}>{children}</Link>` (see `AppShellRenderLink` about NavLink).
+   * Default: a plain `<a href>`. */
   renderLink?: AppShellRenderLink
   /** Brand, at the top of the sidebar. */
   header?: React.ReactNode
@@ -126,27 +137,29 @@ function AppShell({
       >
         {skipLabel}
       </a>
-      <Sidebar variant={variant} collapsible={collapse ? "icon" : undefined} mobileTitle={moreLabel}>
-        {/* Icon mode: the app's brand and footer are clipped to the rail rather than spilling over the content. */}
-        {header && <SidebarHeader className="group-data-[collapsible=icon]:overflow-hidden">{header}</SidebarHeader>}
-        <SidebarContent>
-          <nav aria-label={navLabel}>
-            {nav.map((group, i) => (
-              <SidebarGroup key={i}>
-                {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {group.items.map((item) => (
-                      <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            ))}
-          </nav>
-        </SidebarContent>
-        {footer && <SidebarFooter className="group-data-[collapsible=icon]:overflow-hidden">{footer}</SidebarFooter>}
-      </Sidebar>
+      <TooltipProvider>
+        <Sidebar variant={variant} collapsible={collapse ? "icon" : undefined} mobileTitle={moreLabel}>
+          {/* Icon mode: the app's brand and footer are clipped to the rail rather than spilling over the content. */}
+          {header && <SidebarHeader className="group-data-[collapsible=icon]:overflow-hidden">{header}</SidebarHeader>}
+          <SidebarContent>
+            <nav aria-label={navLabel}>
+              {nav.map((group, i) => (
+                <SidebarGroup key={i}>
+                  {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {group.items.map((item) => (
+                        <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </SidebarGroup>
+              ))}
+            </nav>
+          </SidebarContent>
+          {footer && <SidebarFooter className="group-data-[collapsible=icon]:overflow-hidden">{footer}</SidebarFooter>}
+        </Sidebar>
+      </TooltipProvider>
       <SidebarInset id={mainId} tabIndex={-1} className={cn("outline-none", className)}>
         {children}
         <div aria-hidden className="h-(--tab-bar-height) shrink-0 md:hidden" />
@@ -167,7 +180,7 @@ function SidebarNavItem({ item, renderLink }: { item: AppShellItem; renderLink: 
         asChild
         isActive={isCurrent(item)}
         tooltip={item.label}
-        aria-current={isCurrent(item) ? "page" : undefined}
+        aria-current={ariaCurrent(item)}
         onClick={() => setOpenMobile(false)}
       >
         {renderLink(
@@ -223,8 +236,8 @@ function TabBar({
             <li key={item.href} className="min-w-0 flex-1">
               <Slot.Root
                 className={tabClass}
-                data-active={item.active || undefined}
-                aria-current={isCurrent(item) ? "page" : undefined}
+                data-active={item.active || isCurrent(item) || undefined}
+                aria-current={ariaCurrent(item)}
               >
                 {renderLink(
                   item,
