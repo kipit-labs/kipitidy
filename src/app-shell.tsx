@@ -28,7 +28,8 @@ type AppShellItem = {
   icon: React.ComponentType<{ className?: string }>
   href: string
   /** This page, or the section holding it: highlighted in the sidebar and the tab bar (e.g. "History" on one workout's
-   * page). Announced as the current item (`aria-current="true"`), not the page. */
+   * page). With `current: false` it is announced as the current item (`aria-current="true"`), not the page; passed
+   * alone it is the page too, since `current` defaults to it. */
   active?: boolean
   /** Exactly this page: highlighted, and announced as the current page (`aria-current="page"`). Defaults to `active`;
    * pass `false` on a section's item when you're on a page under it, so only the page's own link is the page. */
