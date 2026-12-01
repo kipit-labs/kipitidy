@@ -65,7 +65,10 @@
     "PageHeader": "../groups/layout.md",
     "LinkCard": "../groups/navigation.md",
     "AppShell": "../groups/navigation.md",
-    "ResponsiveSheet": "../groups/overlays.md"
+    "ResponsiveSheet": "../groups/overlays.md",
+    "ColorField": "../groups/forms.md",
+    "ListInput": "../groups/forms.md",
+    "HowTo": "../groups/feedback.md"
   },
   "componentSrcMap": {
     "AlertDialogAction": null,
