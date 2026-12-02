@@ -34,4 +34,21 @@ function CopyField({ value, label, onCopy }: { value: string; label?: string; on
   )
 }
 
-export { CopyButton, CopyField }
+/** Label/value pairs, each value copyable, e.g. a database's connection details. */
+function CopyList({ rows }: { rows: [label: string, value: string][] }) {
+  return (
+    <dl className="grid grid-cols-[6rem_1fr] items-center gap-x-3 gap-y-1.5 text-sm">
+      {rows.map(([k, v]) => (
+        <div key={k} className="contents">
+          <dt className="text-muted-foreground">{k}</dt>
+          <dd className="flex items-center gap-1 font-mono text-xs break-all">
+            <span className="flex-1">{v}</span>
+            <CopyButton value={v} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export { CopyButton, CopyField, CopyList }
