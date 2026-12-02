@@ -68,7 +68,15 @@
     "ResponsiveSheet": "../groups/overlays.md",
     "ColorField": "../groups/forms.md",
     "ListInput": "../groups/forms.md",
-    "HowTo": "../groups/feedback.md"
+    "HowTo": "../groups/feedback.md",
+    "ThemeSelect": "../groups/actions.md",
+    "SaveBar": "../groups/forms.md",
+    "CronField": "../groups/forms.md",
+    "HtmlEditor": "../groups/forms.md",
+    "Mono": "../groups/layout.md",
+    "TagChips": "../groups/layout.md",
+    "TagFilter": "../groups/actions.md",
+    "CopyList": "../groups/layout.md"
   },
   "componentSrcMap": {
     "AlertDialogAction": null,
@@ -164,6 +172,7 @@
     "ResponsiveSheetHeader": null,
     "ResponsiveSheetTitle": null,
     "ResponsiveSheetTrigger": null,
+    "SaveBarHost": null,
     "SegmentedItem": null,
     "SelectContent": null,
     "SelectGroup": null,
@@ -214,6 +223,7 @@
     "TabsContent": null,
     "TabsList": null,
     "TabsTrigger": null,
+    "TagChip": null,
     "TooltipContent": null,
     "TooltipProvider": null,
     "TooltipTrigger": null
@@ -303,6 +313,16 @@
     },
     "PageHeader": {
       "cardMode": "column"
+    },
+    "SaveBar": {
+      "cardMode": "column"
+    },
+    "HtmlEditor": {
+      "cardMode": "column"
+    },
+    "TagFilter": {
+      "cardMode": "single",
+      "viewport": "420x320"
     }
   },
   "readmeHeader": ".design-sync/conventions.md",
