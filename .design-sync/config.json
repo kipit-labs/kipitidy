@@ -76,7 +76,10 @@
     "Mono": "../groups/layout.md",
     "TagChips": "../groups/layout.md",
     "TagFilter": "../groups/actions.md",
-    "CopyList": "../groups/layout.md"
+    "CopyList": "../groups/layout.md",
+    "FilePicker": "../groups/forms.md",
+    "FileDropOverlay": "../groups/forms.md",
+    "UploadRow": "../groups/feedback.md"
   },
   "componentSrcMap": {
     "AlertDialogAction": null,
