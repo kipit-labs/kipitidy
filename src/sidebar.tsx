@@ -166,6 +166,7 @@ function Sidebar({
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   // The phone sheet has no Radix trigger, so it gives focus back to whatever opened it by hand.
   const opener = React.useRef<HTMLElement | null>(null)
+  const followedLink = React.useRef(false)
 
   if (collapsible === "none") {
     return (
@@ -200,10 +201,15 @@ function Sidebar({
           aria-describedby={undefined}
           onOpenAutoFocus={() => {
             opener.current = document.activeElement as HTMLElement | null
+            followedLink.current = false
+          }}
+          // A link chosen in the sheet opens a page that places the focus itself: don't pull it back to the opener.
+          onClickCapture={(event) => {
+            if ((event.target as HTMLElement).closest("a[href]")) followedLink.current = true
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
-            opener.current?.focus()
+            if (!followedLink.current) opener.current?.focus()
           }}
         >
           <SheetHeader className="sr-only">
