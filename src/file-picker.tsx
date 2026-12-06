@@ -29,9 +29,11 @@ async function droppedFiles(dt: DataTransfer, folder = false): Promise<File[]> {
   const entries = [...dt.items].map((i) => i.webkitGetAsEntry?.()).filter((e): e is FileSystemEntry => !!e)
   if (entries.length === 0) return [...dt.files]
   const out: File[] = []
+  // An entry the browser can't read (gone, no permission) is left out; the rest of the drop still comes through.
   const walk = async (entry: FileSystemEntry, prefix: string): Promise<void> => {
     if (entry.isFile) {
-      const file = await new Promise<File>((res, rej) => (entry as FileSystemFileEntry).file(res, rej))
+      const file = await new Promise<File>((res, rej) => (entry as FileSystemFileEntry).file(res, rej)).catch(() => null)
+      if (!file) return
       // The getter is read-only on File.prototype; an own property shadows it with the drop's path.
       if (prefix) Object.defineProperty(file, "webkitRelativePath", { value: prefix + entry.name })
       out.push(file)
@@ -39,7 +41,7 @@ async function droppedFiles(dt: DataTransfer, folder = false): Promise<File[]> {
       const reader = (entry as FileSystemDirectoryEntry).createReader()
       // readEntries returns batches until an empty one.
       for (;;) {
-        const batch = await new Promise<FileSystemEntry[]>((res, rej) => reader.readEntries(res, rej))
+        const batch = await new Promise<FileSystemEntry[]>((res, rej) => reader.readEntries(res, rej)).catch(() => [])
         if (batch.length === 0) break
         for (const e of batch) await walk(e, `${prefix}${entry.name}/`)
       }
