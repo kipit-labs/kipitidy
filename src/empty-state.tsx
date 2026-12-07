@@ -17,7 +17,7 @@ function EmptyState({
   action?: React.ReactNode
 }) {
   return (
-    <Card className="items-center gap-3 border border-dashed py-12 text-center ring-0">
+    <Card className="items-center gap-3 border border-dashed px-(--card-spacing) py-12 text-center ring-0">
       <IconTile icon={icon} className="size-11" />
       <div className="space-y-1">
         <p className="font-medium">{title}</p>
