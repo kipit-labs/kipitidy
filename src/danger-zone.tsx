@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "./card.js"
+import { Section } from "./section.js"
 
 /** A card holding irreversible actions. */
 function DangerZone({
@@ -13,13 +13,12 @@ function DangerZone({
   description?: React.ReactNode
 }) {
   return (
-    <Card className="ring-destructive/30">
-      <CardHeader>
-        <CardTitle className="text-destructive">{title}</CardTitle>
-        {description && <CardDescription>{description}</CardDescription>}
-        <CardAction className="flex items-center gap-2">{children}</CardAction>
-      </CardHeader>
-    </Card>
+    <Section
+      className="ring-destructive/30"
+      title={<span className="text-destructive">{title}</span>}
+      description={description}
+      actions={children}
+    />
   )
 }
 
