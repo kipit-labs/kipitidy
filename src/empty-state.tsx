@@ -1,4 +1,5 @@
 import * as React from "react"
+import { cn } from "cn"
 import type { LucideIcon } from "lucide-react"
 
 import { Card } from "./card.js"
@@ -10,14 +11,16 @@ function EmptyState({
   title,
   description,
   action,
-}: {
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "title"> & {
   icon: LucideIcon
   title: React.ReactNode
   description?: React.ReactNode
   action?: React.ReactNode
 }) {
   return (
-    <Card className="items-center gap-3 border border-dashed px-(--card-spacing) py-12 text-center ring-0">
+    <Card {...props} className={cn("items-center gap-3 border border-dashed px-(--card-spacing) py-12 text-center ring-0", className)}>
       <IconTile icon={icon} className="size-11" />
       <div className="space-y-1">
         <p className="font-medium">{title}</p>
