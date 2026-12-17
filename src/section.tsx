@@ -11,8 +11,8 @@ function Section({
   children,
   className,
   plain,
-  id,
-}: {
+  ...props
+}: Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   /** Anchor for links to the card, e.g. `?tab=settings#maintenance`. */
   id?: string
   title?: React.ReactNode
@@ -25,26 +25,31 @@ function Section({
 }) {
   if (plain)
     return (
-      <section id={id} className={cn("scroll-mt-20 space-y-4", className)}>
+      <section {...props} className={cn("scroll-mt-20 space-y-4", className)}>
         {(title || description || actions) && (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="space-y-1">
               {title && <h2 className="font-medium">{title}</h2>}
               {description && <p className="text-sm text-muted-foreground">{description}</p>}
             </div>
-            {actions && <div className="flex items-center gap-2">{actions}</div>}
+            {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </div>
         )}
         {children}
       </section>
     )
   return (
-    <Card id={id} className={cn("scroll-mt-20", className)}>
+    <Card {...props} className={cn("scroll-mt-20", className)}>
       {(title || description || actions) && (
         <CardHeader>
-          {title && <CardTitle>{title}</CardTitle>}
-          {description && <CardDescription>{description}</CardDescription>}
-          {actions && <CardAction className="flex items-center gap-2">{actions}</CardAction>}
+          {title && <CardTitle className="col-start-1">{title}</CardTitle>}
+          {description && <CardDescription className="col-start-1">{description}</CardDescription>}
+          {actions && (
+            // Under the title in narrow cards, so a description keeps its width.
+            <CardAction className="flex flex-wrap items-center gap-2 @max-md/card-header:col-start-1 @max-md/card-header:row-span-1 @max-md/card-header:row-start-auto @max-md/card-header:justify-self-start">
+              {actions}
+            </CardAction>
+          )}
         </CardHeader>
       )}
       {children && <CardContent className="space-y-4">{children}</CardContent>}

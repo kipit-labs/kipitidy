@@ -42,8 +42,28 @@ function TabsList({
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List> &
   VariantProps<typeof tabsListVariants>) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  // A list that scrolls sideways (phones) keeps the active tab in view, on open and on each change.
+  React.useEffect(() => {
+    const list = ref.current
+    if (!list) return
+    const center = () => {
+      const tab = list.querySelector<HTMLElement>("[data-state=active]")
+      if (!tab) return
+      const [l, a] = [list.getBoundingClientRect(), tab.getBoundingClientRect()]
+      list.scrollLeft += a.left - l.left - (l.width - a.width) / 2
+    }
+    center()
+    const observer = new MutationObserver(center)
+    observer.observe(list, { subtree: true, attributeFilter: ["data-state"] })
+    // Tabs widen once the web font replaces the fallback: center again then.
+    const resize = new ResizeObserver(center)
+    for (const tab of list.children) resize.observe(tab)
+    return () => (observer.disconnect(), resize.disconnect())
+  }, [])
   return (
     <TabsPrimitive.List
+      ref={ref}
       data-slot="tabs-list"
       data-variant={variant}
       className={cn(tabsListVariants({ variant }), className)}
@@ -54,11 +74,21 @@ function TabsList({
 
 function TabsTrigger({
   className,
+  onMouseDown,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
+      data-tab={props.value}
+      onMouseDown={(event) => {
+        onMouseDown?.(event)
+        if (event.defaultPrevented || props.disabled || event.button !== 0 || event.ctrlKey) return
+        // Radix focuses the trigger from script on mousedown, which Chrome shows as keyboard focus (a ring on click).
+        // Focus it ourselves without the ring; focusing selects the tab (automatic activation) and skips Radix's handler.
+        event.preventDefault()
+        event.currentTarget.focus({ focusVisible: false } as FocusOptions)
+      }}
       className={cn(
         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-3 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",

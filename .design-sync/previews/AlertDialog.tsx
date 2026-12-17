@@ -16,3 +16,17 @@ export const Open = () => (
     </AlertDialogContent>
   </AlertDialog>
 );
+export const WithoutMedia = () => (
+  <AlertDialog defaultOpen>
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>Leave without saving?</AlertDialogTitle>
+        <AlertDialogDescription>Your changes to this page are lost.</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel>Stay</AlertDialogCancel>
+        <AlertDialogAction>Leave</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+);
