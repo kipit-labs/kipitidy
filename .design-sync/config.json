@@ -79,7 +79,12 @@
     "CopyList": "../groups/layout.md",
     "FilePicker": "../groups/forms.md",
     "FileDropOverlay": "../groups/forms.md",
-    "UploadRow": "../groups/feedback.md"
+    "UploadRow": "../groups/feedback.md",
+    "Calendar": "../groups/forms.md",
+    "ContextMenu": "../groups/actions.md",
+    "Combobox": "../groups/forms.md",
+    "DateField": "../groups/forms.md",
+    "TimeField": "../groups/forms.md"
   },
   "componentSrcMap": {
     "AlertDialogAction": null,
@@ -128,6 +133,19 @@
     "CommandList": null,
     "CommandSeparator": null,
     "CommandShortcut": null,
+    "ContextMenuContent": null,
+    "ContextMenuGroup": null,
+    "ContextMenuItem": null,
+    "ContextMenuLabel": null,
+    "ContextMenuRadioGroup": null,
+    "ContextMenuRadioItem": null,
+    "ContextMenuSeparator": null,
+    "ContextMenuShortcut": null,
+    "ContextMenuSub": null,
+    "ContextMenuSubContent": null,
+    "ContextMenuSubTrigger": null,
+    "ContextMenuTrigger": null,
+    "DateRangeField": null,
     "DialogClose": null,
     "DialogContent": null,
     "DialogDescription": null,
@@ -227,6 +245,7 @@
     "TabsList": null,
     "TabsTrigger": null,
     "TagChip": null,
+    "TimesField": null,
     "TooltipContent": null,
     "TooltipProvider": null,
     "TooltipTrigger": null
@@ -326,6 +345,13 @@
     "TagFilter": {
       "cardMode": "single",
       "viewport": "420x320"
+    },
+    "ContextMenu": {
+      "cardMode": "single",
+      "viewport": "420x320"
+    },
+    "Calendar": {
+      "cardMode": "column"
     }
   },
   "readmeHeader": ".design-sync/conventions.md",
