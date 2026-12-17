@@ -9,8 +9,13 @@ import { useIsMobile } from "./use-mobile.js"
 /**
  * Top-center, at the bottom on a phone, where the header's actions would be under it, above `AppShell`'s tab bar. An
  * app with another bottom bar lifts it above that bar: `mobileOffset={{ bottom: "calc(<bar height> + 16px)" }}`.
+ * `position` and `mobilePosition` move it, on wider screens and on a phone.
  */
-const Toaster = ({ ...props }: ToasterProps) => {
+const Toaster = ({
+  position = "top-center",
+  mobilePosition = "bottom-center",
+  ...props
+}: ToasterProps & { mobilePosition?: ToasterProps["position"] }) => {
   const { theme = "system" } = useTheme()
   const phone = useIsMobile()
 
@@ -18,7 +23,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
-      position={phone ? "bottom-center" : "top-center"}
+      position={phone ? mobilePosition : position}
       mobileOffset={{ bottom: "calc(max(var(--tab-bar-height, 0px), env(safe-area-inset-bottom)) + 16px)" }}
       icons={{
         success: (

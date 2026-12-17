@@ -29,8 +29,15 @@ function ConfirmDialog({
   typeToConfirm,
   typeToConfirmLabel,
   onConfirm,
+  open: controlled,
+  onOpenChange: setControlled,
+  children,
 }: {
-  trigger: React.ReactNode
+  /** Without a trigger, open and onOpenChange control it (e.g. from a menu). */
+  trigger?: React.ReactNode
+  open?: boolean
+  /** Called on open, on close and after confirming. */
+  onOpenChange?: (open: boolean) => void
   title: string
   description?: React.ReactNode
   confirmLabel?: string
@@ -40,13 +47,17 @@ function ConfirmDialog({
   /** Label of the field typeToConfirm asks for; defaults to `Type "<name>" to confirm`. */
   typeToConfirmLabel?: string
   onConfirm: (typed: string) => void
+  /** Shown between the header and the type-to-confirm field, e.g. options. */
+  children?: React.ReactNode
 }) {
-  const [open, setOpen] = React.useState(false)
+  const [own, setOwn] = React.useState(false)
+  const open = controlled ?? own
   const [typed, setTyped] = React.useState("")
   const ok = !typeToConfirm || typed === typeToConfirm
 
   const onOpenChange = (next: boolean) => {
-    setOpen(next)
+    setOwn(next)
+    setControlled?.(next)
     if (!next) setTyped("")
   }
   const onSubmit = (e: React.FormEvent) => {
@@ -58,7 +69,7 @@ function ConfirmDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
+      {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
       <AlertDialogContent>
         <form onSubmit={onSubmit} className="contents">
           <AlertDialogHeader>
@@ -70,6 +81,7 @@ function ConfirmDialog({
             <AlertDialogTitle>{title}</AlertDialogTitle>
             {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
           </AlertDialogHeader>
+          {children}
           {typeToConfirm && (
             <FloatingInput
               label={typeToConfirmLabel ?? `Type "${typeToConfirm}" to confirm`}

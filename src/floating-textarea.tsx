@@ -7,6 +7,8 @@ type FloatingTextareaProps = Omit<React.ComponentProps<"textarea">, "placeholder
   placeholder?: string
   /** Helper text under the field. */
   description?: React.ReactNode
+  /** Why the value is refused: marks the field invalid and replaces the description. */
+  error?: React.ReactNode
 }
 
 /**
@@ -14,10 +16,10 @@ type FloatingTextareaProps = Omit<React.ComponentProps<"textarea">, "placeholder
  * line while the field is empty and unfocused, and floats to the top
  * otherwise. The field grows with its content.
  */
-function FloatingTextarea({ label, placeholder, description, id, className, ...props }: FloatingTextareaProps) {
+function FloatingTextarea({ label, placeholder, description, error, id, className, ...props }: FloatingTextareaProps) {
   const generatedId = React.useId()
   const textareaId = id ?? generatedId
-  const descriptionId = description ? `${textareaId}-description` : undefined
+  const descriptionId = description || error ? `${textareaId}-description` : undefined
 
   return (
     <div data-slot="floating-textarea" className={cn("group/field space-y-1.5", className)}>
@@ -35,6 +37,7 @@ function FloatingTextarea({ label, placeholder, description, id, className, ...p
             "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
           )}
           {...props}
+          aria-invalid={error ? true : props["aria-invalid"]}
         />
         <label
           htmlFor={textareaId}
@@ -49,10 +52,16 @@ function FloatingTextarea({ label, placeholder, description, id, className, ...p
           {label}
         </label>
       </div>
-      {description && (
-        <p id={descriptionId} className="px-1 text-xs text-muted-foreground">
-          {description}
+      {error ? (
+        <p id={descriptionId} className="px-1 text-xs text-destructive">
+          {error}
         </p>
+      ) : (
+        description && (
+          <p id={descriptionId} className="px-1 text-xs text-muted-foreground">
+            {description}
+          </p>
+        )
       )}
     </div>
   )
