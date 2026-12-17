@@ -15,3 +15,9 @@ export const Small = () => (
     <SegmentedItem value="30d">30 days</SegmentedItem>
   </Segmented>
 );
+export const Large = () => (
+  <Segmented size="lg" value="month" onValueChange={noop} aria-label="Period">
+    <SegmentedItem value="week">Week</SegmentedItem>
+    <SegmentedItem value="month">Month</SegmentedItem>
+  </Segmented>
+);

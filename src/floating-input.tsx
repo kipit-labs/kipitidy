@@ -13,6 +13,10 @@ type FloatingInputProps = Omit<React.ComponentProps<"input">, "placeholder" | "s
   placeholder?: string
   /** Helper text under the field. */
   description?: React.ReactNode
+  /** Why the value is refused: marks the field invalid and replaces the description. */
+  error?: React.ReactNode
+  /** false: the label floats only once there is a value, for fields filled from a picker rather than typed. */
+  floatOnFocus?: boolean
 }
 
 /**
@@ -27,6 +31,8 @@ function FloatingInput({
   size = "default",
   icon,
   inputClassName,
+  error,
+  floatOnFocus = true,
   id,
   className,
   ...props
@@ -34,7 +40,7 @@ function FloatingInput({
   const sm = size === "sm"
   const generatedId = React.useId()
   const inputId = id ?? generatedId
-  const descriptionId = description ? `${inputId}-description` : undefined
+  const descriptionId = description || error ? `${inputId}-description` : undefined
 
   return (
     <div data-slot="floating-input" className={cn("group/field space-y-1.5", className)}>
@@ -65,16 +71,17 @@ function FloatingInput({
             inputClassName
           )}
           {...props}
+          aria-invalid={error ? true : props["aria-invalid"]}
         />
         <label
           htmlFor={inputId}
           className={cn(
             // Floated position is the default; the resting one applies while empty and unfocused.
             "pointer-events-none absolute origin-left text-muted-foreground transition-all select-none",
-            "peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:translate-y-0 peer-focus:text-foreground",
-            sm
-              ? "top-1 text-[10px] peer-placeholder-shown:text-sm peer-focus:top-1 peer-focus:text-[10px]"
-              : "top-2 text-xs peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs",
+            "peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:text-foreground",
+            sm ? "top-1 text-[10px] peer-placeholder-shown:text-sm" : "top-2 text-xs peer-placeholder-shown:text-base",
+            floatOnFocus && "peer-focus:translate-y-0",
+            floatOnFocus && (sm ? "peer-focus:top-1 peer-focus:text-[10px]" : "peer-focus:top-2 peer-focus:text-xs"),
             icon ? (sm ? "left-8" : "left-10") : sm ? "left-3" : "left-4",
             "peer-disabled:opacity-60 peer-aria-invalid:text-destructive"
           )}
@@ -82,10 +89,16 @@ function FloatingInput({
           {label}
         </label>
       </div>
-      {description && (
-        <p id={descriptionId} className="px-1 text-xs text-muted-foreground">
-          {description}
+      {error ? (
+        <p id={descriptionId} className="px-1 text-xs text-destructive">
+          {error}
         </p>
+      ) : (
+        description && (
+          <p id={descriptionId} className="px-1 text-xs text-muted-foreground">
+            {description}
+          </p>
+        )
       )}
     </div>
   )
