@@ -54,6 +54,7 @@ export * from "./sheet.js";
 export * from "./sidebar.js";
 export * from "./skeleton.js";
 export * from "./slider.js";
+export * from "./sortable-list.js";
 export * from "./sonner.js";
 export * from "./spinner.js";
 export * from "./stat-card.js";
