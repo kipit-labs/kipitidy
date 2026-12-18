@@ -76,7 +76,10 @@ function ResponsiveSheetFooter({ className, ...props }: React.ComponentProps<"di
   return (
     <div
       data-slot="responsive-sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4 md:flex-row md:justify-end", className)}
+      className={cn(
+        "mt-auto flex flex-col gap-2 border-t bg-[color-mix(in_oklab,var(--muted)_50%,var(--popover))] p-4 md:flex-row md:justify-end",
+        className
+      )}
       {...props}
     />
   )
