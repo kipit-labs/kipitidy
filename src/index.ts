@@ -68,5 +68,6 @@ export * from "./theme-select.js";
 export * from "./time-field.js";
 export * from "./toggle.js";
 export * from "./tooltip.js";
+export * from "./top-bar.js";
 export * from "./upload-row.js";
 export * from "./use-mobile.js";
