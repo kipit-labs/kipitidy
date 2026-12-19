@@ -65,6 +65,7 @@
     "PageHeader": "../groups/layout.md",
     "LinkCard": "../groups/navigation.md",
     "AppShell": "../groups/navigation.md",
+    "TopBar": "../groups/navigation.md",
     "ResponsiveSheet": "../groups/overlays.md",
     "ColorField": "../groups/forms.md",
     "ListInput": "../groups/forms.md",
@@ -87,6 +88,7 @@
     "TimeField": "../groups/forms.md"
   },
   "componentSrcMap": {
+    "PageBody": null,
     "AlertDialogAction": null,
     "AlertDialogCancel": null,
     "AlertDialogContent": null,
@@ -331,6 +333,9 @@
       "viewport": "900x460"
     },
     "Table": {
+      "cardMode": "column"
+    },
+    "TopBar": {
       "cardMode": "column"
     },
     "PageHeader": {
