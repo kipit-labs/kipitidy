@@ -8,7 +8,7 @@ description: Fix a kipitidy bug end to end — reproduce it, fix the root cause 
 Input: a GitHub issue (`gh issue view <n> --comments`) or a description of the bug.
 
 1. **Understand.** Restate the bug: what renders or behaves wrong, what should happen (shadcn/Radix upstream behavior,
-   CLAUDE.md), and the code involved. A kipitiny bug that is really in the kit is fixed here; one in how kipitiny uses
+   AGENTS.md), and the code involved. A kipitiny bug that is really in the kit is fixed here; one in how kipitiny uses
    the kit is fixed in kipitiny. Ask with AskUserQuestion only when the expected behavior is genuinely unclear.
 2. **Reproduce** the bug where it shows: kipitiny demo mode or the component's design-sync preview, per the feature
    skill's phase 3 setup, with a screenshot or the exact steps. Can't reproduce: say so with what you tried, and ask

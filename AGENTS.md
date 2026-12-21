@@ -19,4 +19,4 @@ consumer: kipitiny (`kipit-labs/kipitiny`, `web/`).
 - The Claude Design sync lives in `.design-sync/` (read its `NOTES.md` before touching it).
 
 ## Commands
-`pnpm build` / `pnpm typecheck` / `pnpm design:build`. Workflows for features, fixes and releases: `.claude/skills/{feature,fix,release}/SKILL.md` (plain markdown, any agent can follow them).
+`pnpm build` / `pnpm typecheck` / `pnpm design:build`. Workflows for features, fixes and releases: `.agents/skills/{feature,fix,release}/SKILL.md` (plain markdown, any agent can follow them).
