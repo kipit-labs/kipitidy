@@ -65,6 +65,9 @@
     "PageHeader": "../groups/layout.md",
     "LinkCard": "../groups/navigation.md",
     "AppShell": "../groups/navigation.md",
+    "SidebarBrand": "../groups/navigation.md",
+    "SidebarSwitcher": "../groups/navigation.md",
+    "SidebarUser": "../groups/navigation.md",
     "TopBar": "../groups/navigation.md",
     "ResponsiveSheet": "../groups/overlays.md",
     "ColorField": "../groups/forms.md",
@@ -334,6 +337,14 @@
     },
     "Table": {
       "cardMode": "column"
+    },
+    "SidebarSwitcher": {
+      "cardMode": "single",
+      "viewport": "900x460"
+    },
+    "SidebarUser": {
+      "cardMode": "single",
+      "viewport": "900x460"
     },
     "TopBar": {
       "cardMode": "column"

@@ -105,9 +105,9 @@ function AppShell({
   /** E.g. `(item, children) => <Link to={item.href}>{children}</Link>` (see `AppShellRenderLink` about NavLink).
    * Default: a plain `<a href>`. */
   renderLink?: AppShellRenderLink
-  /** Brand, at the top of the sidebar. */
+  /** `SidebarBrand`, with a `SidebarSwitcher` under it if the app has one: the top of the sidebar. */
   header?: React.ReactNode
-  /** Account menu and the like, at the bottom of the sidebar. */
+  /** `SidebarUser` and the like, at the bottom of the sidebar. */
   footer?: React.ReactNode
   moreLabel?: string
   /** The nav landmark's name, in the sidebar, the tab bar and the "More" sheet. */
