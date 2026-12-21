@@ -8,6 +8,6 @@ ds-bundle/
 .design-sync/node_modules
 .design-sync/pkg/dist/
 
-# Claude Code local state; only the skills symlink is shared
-.claude/*
-!.claude/skills
+# Claude Code local files: it reads AGENTS.md itself, skills are linked by a local hook
+CLAUDE.md
+.claude/
