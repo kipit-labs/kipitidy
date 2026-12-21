@@ -9,11 +9,11 @@ Four phases, in order. Never skip the questions or the real-usage checks.
 
 ## 1. Explore and plan
 
-- Read `CLAUDE.md`, the components the feature touches in `src/`, `theme.css`, and how kipitiny uses them
+- Read `AGENTS.md`, the components the feature touches in `src/`, `theme.css`, and how kipitiny uses them
   (`grep -rn "@kipit-labs/kipitidy/<file>" ../kipitiny/web/src`).
 - Write a plan: what changes where, whether it is breaking (renamed/removed export, prop, token, changed default), what
   kipitiny will need, and the real-usage check list for phase 3.
-- **Ask before implementing.** List every open question and ambiguity (with CLAUDE.md, shadcn upstream, existing
+- **Ask before implementing.** List every open question and ambiguity (with AGENTS.md, shadcn upstream, existing
   usage in kipitiny, or the request itself). Ask them with AskUserQuestion, wait for answers, then start. A plan with
   zero questions is suspicious: say why nothing is unclear.
 
