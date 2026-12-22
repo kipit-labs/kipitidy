@@ -23,5 +23,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: pnpm test
       - run: pnpm design:build # the Claude Design sync package still builds
       - run: npm pack --dry-run

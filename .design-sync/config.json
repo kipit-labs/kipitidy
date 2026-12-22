@@ -64,6 +64,7 @@
     "Badge": "../groups/feedback.md",
     "PageHeader": "../groups/layout.md",
     "LinkCard": "../groups/navigation.md",
+    "InstallCard": "../groups/feedback.md",
     "AppShell": "../groups/navigation.md",
     "SidebarBrand": "../groups/navigation.md",
     "SidebarSwitcher": "../groups/navigation.md",

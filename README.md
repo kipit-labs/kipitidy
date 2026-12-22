@@ -30,6 +30,9 @@ Charts (`@kipit-labs/kipitidy/chart`) wrap your own recharts components: add `re
 Dark mode: class `dark` on `<html>` (next-themes `attribute="class"`). Wrap the app in `<TooltipProvider>`, and mount
 `<Toaster />` once to use sonner's `toast`.
 
+`<InstallCard />` offers to install a PWA. Call `listenForInstall()` in the app's entry file, before React renders, so
+the browser's one install prompt isn't missed.
+
 ## Development
 
 `pnpm install`, `pnpm build`. Releases: a `chore(release): X.Y.Z` PR bumping `version` in `package.json`; merging it

@@ -31,7 +31,8 @@
     "build": "rm -rf dist && tsc",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build",
-    "design:build": "node .design-sync/build-pkg.mjs"
+    "design:build": "node .design-sync/build-pkg.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@blobatar/react": "^2.7.0",
