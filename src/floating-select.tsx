@@ -58,7 +58,7 @@ function FloatingSelect({
               sm ? "h-10 rounded-lg px-3 pt-3.5 pb-1 text-sm" : "h-14 rounded-xl px-4 pt-5 pb-1.5 text-base",
               "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
               "disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-60 dark:bg-input/30 dark:hover:bg-input/50 dark:disabled:bg-input/80",
-              "*:data-[slot=select-value]:line-clamp-1"
+              "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:wrap-anywhere"
             )}
           >
             <SelectPrimitive.Value data-slot="select-value" />
@@ -81,8 +81,7 @@ function FloatingSelect({
             {label}
           </label>
         </div>
-        {/* Long labels wrap rather than push the list past the screen (phones). */}
-        <SelectContent className="max-w-(--radix-select-content-available-width) rounded-xl">
+        <SelectContent className="rounded-xl">
           {groupRuns(options).map((run) => {
             const items = run.map((o) => (
               <SelectItem key={o.value} value={o.value} className="rounded-md py-2">

@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { CheckIcon, FileIcon, PauseIcon, PlayIcon, RotateCcwIcon, XIcon } from "lucide-react"
 
 import { Button } from "./button.js"
+import { FileName } from "./file-name.js"
 
 type UploadState = "uploading" | "paused" | "failed" | "done"
 
@@ -70,7 +71,7 @@ function UploadRow({
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="truncate text-sm font-medium">{name}</span>
+          <FileName name={name} className="text-sm font-medium" />
           <span className="shrink-0 font-mono text-xs text-muted-foreground">{state === "done" ? doneLabel : `${pct}%`}</span>
         </div>
         {state !== "done" && (
@@ -89,7 +90,7 @@ function UploadRow({
           </div>
         )}
         {status && (
-          <span className={cn("text-xs", state === "failed" ? "text-destructive" : "text-muted-foreground")}>{status}</span>
+          <span className={cn("text-xs wrap-anywhere", state === "failed" ? "text-destructive" : "text-muted-foreground")}>{status}</span>
         )}
       </div>
       <div className="flex shrink-0 gap-0.5">
