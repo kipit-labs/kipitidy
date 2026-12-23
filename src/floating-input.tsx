@@ -77,12 +77,13 @@ function FloatingInput({
           htmlFor={inputId}
           className={cn(
             // Floated position is the default; the resting one applies while empty and unfocused.
-            "pointer-events-none absolute origin-left text-muted-foreground transition-all select-none",
+            "pointer-events-none absolute origin-left truncate text-muted-foreground transition-all select-none",
             "peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-focus:text-foreground",
             sm ? "top-1 text-[10px] peer-placeholder-shown:text-sm" : "top-2 text-xs peer-placeholder-shown:text-base",
             floatOnFocus && "peer-focus:translate-y-0",
             floatOnFocus && (sm ? "peer-focus:top-1 peer-focus:text-[10px]" : "peer-focus:top-2 peer-focus:text-xs"),
             icon ? (sm ? "left-8" : "left-10") : sm ? "left-3" : "left-4",
+            sm ? "right-3" : "right-4",
             "peer-disabled:opacity-60 peer-aria-invalid:text-destructive"
           )}
         >

@@ -89,7 +89,7 @@ function ResponsiveSheetTitle({ className, ...props }: React.ComponentProps<type
   return (
     <DialogPrimitive.Title
       data-slot="responsive-sheet-title"
-      className={cn("font-heading text-base font-medium text-foreground", className)}
+      className={cn("font-heading text-base font-medium wrap-anywhere text-foreground", className)}
       {...props}
     />
   )
@@ -99,7 +99,7 @@ function ResponsiveSheetDescription({ className, ...props }: React.ComponentProp
   return (
     <DialogPrimitive.Description
       data-slot="responsive-sheet-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm wrap-anywhere text-muted-foreground", className)}
       {...props}
     />
   )

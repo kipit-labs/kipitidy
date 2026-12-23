@@ -24,6 +24,7 @@ export * from "./date-field.js";
 export * from "./dialog.js";
 export * from "./dropdown-menu.js";
 export * from "./empty-state.js";
+export * from "./file-name.js";
 export * from "./file-picker.js";
 export * from "./floating-input.js";
 export * from "./floating-select.js";

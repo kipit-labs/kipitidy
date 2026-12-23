@@ -38,7 +38,7 @@ export function focusHeading() {
  * Moves the focus to the new page's heading when `path` changes, as a page load would leave it at the top, so screen
  * readers say where they are and the keyboard starts there. Call it once, in the app's layout, with the router's
  * pathname: the first page, the query and the hash move nothing. A field the new page focuses keeps the focus, and a
- * menu, sheet or dialog open when the page changes closes first.
+ * menu, sheet or dialog that closes with the page change closes first; one left open keeps the focus.
  */
 export function usePageFocus(path: string) {
   const last = React.useRef(path)
@@ -57,23 +57,40 @@ export function usePageFocus(path: string) {
     if (at && at !== document.body && at !== before.current) return // the new page took it
 
     let stop = () => {}
-    const layer = at?.closest(LAYER)
-    let gone = false
-    // Radix gives the focus back to a layer's trigger in a timeout after closing it: go after that one.
+    const layer = at?.closest<HTMLElement>(LAYER)
+    let checks = 20 // a second at most: a layer can be left open, or stay mounted once closed
+    let gone = !layer
+    let pressed: Node | null = null
+    const press = (e: Event) => {
+      pressed = e.target as Node
+    }
+    // Radix gives the focus back to a layer's trigger in a timeout after closing it: go after that one. The trigger can
+    // be in a layer closing too, e.g. the account's menu in the sidebar's sheet.
     const go = () => {
-      if (layer?.isConnected) return wait(50)
-      if (layer && !gone) {
+      const now = document.activeElement
+      const on = now?.closest<HTMLElement>(LAYER)
+      const closing = on?.dataset.state === "closed"
+      if (layer && (layer.isConnected || closing) && checks-- > 0) return wait(50)
+      if (layer?.isConnected && layer.dataset.state !== "closed") return // left open: the person is in it
+      if (!gone) {
         gone = true
         return wait(50)
       }
-      if (layer && document.activeElement?.closest(`input, textarea, select, [contenteditable], ${LAYER}`)) return // moved on
+      const moved =
+        (now !== document.body && now?.contains(pressed)) ||
+        (on ? !closing : now?.closest("input, textarea, select, [contenteditable]"))
+      if (layer && moved) return
       stop = focusHeading()
     }
     const wait = (ms: number) => {
       const timer = setTimeout(go, ms)
       stop = () => clearTimeout(timer)
     }
+    if (layer) document.addEventListener("pointerdown", press, true)
     wait(0)
-    return () => stop()
+    return () => {
+      document.removeEventListener("pointerdown", press, true)
+      stop()
+    }
   }, [path])
 }
