@@ -6,20 +6,17 @@ import { SmartphoneIcon, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "./button.js"
+import { focusHeading } from "./page-focus.js"
 import { dismissInstall, install, useInstall } from "./use-install.js"
 
 /**
- * The card goes with the button that had the focus: it moves to the page's first shown heading rather than drop to the
- * body. Focus the person moved elsewhere meanwhile stays.
+ * The card goes with the button that had the focus: it moves to the page's heading rather than drop to the body. Focus
+ * the person moved elsewhere meanwhile stays; on `<main>` it wasn't moved, Safari puts it there on a button's click.
  */
 function leave(card: HTMLElement | null) {
   const at = document.activeElement
-  if (at && at !== document.body && !card?.contains(at)) return
-  const main = document.querySelector("main")
-  const headings = [...(main?.querySelectorAll<HTMLElement>("h1, h2") ?? [])]
-  const heading = headings.find((h) => !card?.contains(h) && h.getClientRects().length > 0) ?? main
-  heading?.setAttribute("tabindex", "-1")
-  heading?.focus({ preventScroll: true })
+  if (at && at !== document.body && at.tagName !== "MAIN" && !card?.contains(at)) return
+  focusHeading()
 }
 
 /**

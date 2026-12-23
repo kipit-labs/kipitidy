@@ -33,6 +33,9 @@ Dark mode: class `dark` on `<html>` (next-themes `attribute="class"`). Wrap the 
 `<InstallCard />` offers to install a PWA. Call `listenForInstall()` in the app's entry file, before React renders, so
 the browser's one install prompt isn't missed.
 
+On a route change, `usePageFocus(pathname)` in the app's layout moves the focus to the new page's heading, and
+`usePageTitle(name)` names the tab, after `setPageTitle({ app: "my app" })` in the entry file.
+
 ## Development
 
 `pnpm install`, `pnpm build`. Releases: a `chore(release): X.Y.Z` PR bumping `version` in `package.json`; merging it
