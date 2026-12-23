@@ -1,0 +1,79 @@
+import * as React from "react"
+
+const LAYER = "[role=dialog], [role=alertdialog], [role=menu], [role=listbox]"
+
+/** The page's heading, shown (on phones a column can be hidden): its h1, else its first h2. The install card isn't the page. */
+function shownHeading() {
+  const main = document.querySelector("main")
+  const shown = (tag: string) =>
+    [...(main?.querySelectorAll<HTMLElement>(tag) ?? [])].find(
+      (h) => h.getClientRects().length > 0 && !h.closest("[data-slot=install-card]")
+    )
+  return shown("h1") ?? shown("h2")
+}
+
+/**
+ * Focuses the page's heading without scrolling: where the focus goes when what had it is gone. A page still loading has
+ * none yet: `<main>` has the focus until the heading shows, unless the person moves it. Returns how to stop waiting.
+ */
+export function focusHeading() {
+  const heading = shownHeading()
+  const to = heading ?? document.querySelector("main")
+  if (!to) return () => {}
+  to.tabIndex = -1
+  to.style.outline = "none" // focused for screen readers and the next Tab, not a control
+  to.focus({ preventScroll: true })
+  if (heading) return () => {}
+  const seen = new MutationObserver(() => {
+    const moved = document.activeElement !== to
+    if (!moved && !shownHeading()) return
+    seen.disconnect()
+    if (!moved) focusHeading()
+  })
+  seen.observe(to, { childList: true, subtree: true })
+  return () => seen.disconnect()
+}
+
+/**
+ * Moves the focus to the new page's heading when `path` changes, as a page load would leave it at the top, so screen
+ * readers say where they are and the keyboard starts there. Call it once, in the app's layout, with the router's
+ * pathname: the first page, the query and the hash move nothing. A field the new page focuses keeps the focus, and a
+ * menu, sheet or dialog open when the page changes closes first.
+ */
+export function usePageFocus(path: string) {
+  const last = React.useRef(path)
+  const before = React.useRef<Element | null>(null)
+  // This cleanup runs once the old page is gone and before the new one's autoFocus.
+  React.useLayoutEffect(
+    () => () => {
+      before.current = document.activeElement
+    },
+    [path]
+  )
+  React.useEffect(() => {
+    if (last.current === path) return
+    last.current = path
+    const at = document.activeElement
+    if (at && at !== document.body && at !== before.current) return // the new page took it
+
+    let stop = () => {}
+    const layer = at?.closest(LAYER)
+    let gone = false
+    // Radix gives the focus back to a layer's trigger in a timeout after closing it: go after that one.
+    const go = () => {
+      if (layer?.isConnected) return wait(50)
+      if (layer && !gone) {
+        gone = true
+        return wait(50)
+      }
+      if (layer && document.activeElement?.closest(`input, textarea, select, [contenteditable], ${LAYER}`)) return // moved on
+      stop = focusHeading()
+    }
+    const wait = (ms: number) => {
+      const timer = setTimeout(go, ms)
+      stop = () => clearTimeout(timer)
+    }
+    wait(0)
+    return () => stop()
+  }, [path])
+}
