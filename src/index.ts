@@ -53,6 +53,7 @@ export * from "./save-bar.js";
 export * from "./section.js";
 export * from "./segmented.js";
 export * from "./select.js";
+export * from "./sentence.js";
 export * from "./separator.js";
 export * from "./sheet.js";
 export * from "./sidebar-brand.js";

@@ -12,6 +12,7 @@ Neutral, compact, shadcn-based UI. Monochrome primary, soft rounded corners, Gei
 ## Prefer these components
 
 - Forms: `FloatingInput`, `FloatingTextarea`, `FloatingSelect` (label inside the field) over `Label` + `Input`. Use the plain pair only in dense settings rows.
+- One to three linked settings that read as a rule: a `Sentence` with `SentenceInput` and `SentenceSelect` between its words. Unrelated settings stay floating fields.
 - Tooltips: `<Tip content="...">` around one element, not the `Tooltip` parts and never a native `title`.
 - Tab-like switch of a view: `Segmented`, or `Tabs` with panels. Multi-step progress: `Stepper`. Waiting: `Spinner`, `Skeleton`, or `loading` on the button.
 - Destructive actions: `Button variant="destructive"` inside `AlertDialog`. Side forms: `Sheet`. Short forms: `Dialog`.
