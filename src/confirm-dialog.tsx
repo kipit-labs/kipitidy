@@ -136,7 +136,7 @@ function ConfirmDialog({
             <Button
               type="submit"
               disabled={!ok}
-              className={destructive ? "bg-destructive text-white hover:bg-destructive/80" : undefined}
+              className={destructive ? "bg-destructive text-white hover:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_12%)] active:bg-[color-mix(in_oklab,var(--destructive),var(--foreground)_20%)] dark:text-background" : undefined}
             >
               {confirmLabel}
             </Button>
