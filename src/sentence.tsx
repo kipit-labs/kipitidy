@@ -3,6 +3,7 @@ import { cn } from "cn"
 import { Select as SelectPrimitive, Tooltip as TooltipPrimitive } from "radix-ui"
 import { ChevronDownIcon } from "lucide-react"
 
+import { numberOnly } from "./number-only.js"
 import { SelectContent, SelectItem } from "./select.js"
 
 /** The id of the sentence's help, which describes each of its fields. */
@@ -143,6 +144,7 @@ function SentenceInput({
           // Browsers without field-sizing get a fixed width.
           className="field-sizing-content min-w-[1ch] [appearance:textfield] bg-transparent tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground not-supports-[field-sizing:content]:w-[8ch] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           {...props}
+          {...numberOnly(props)}
           aria-invalid={invalid}
         />
         {suffix && <span className="font-normal text-muted-foreground">{suffix}</span>}
