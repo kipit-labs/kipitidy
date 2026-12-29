@@ -183,6 +183,10 @@ function SentenceSelect({
           aria-describedby={describedBy(error && errorId, help)}
           className={cn(chip(isInvalid(invalid)), "data-placeholder:font-normal data-placeholder:text-muted-foreground", className)}
         >
+          {/* Text first: an option starting with an icon would sit on the icon's bottom instead of the words' baseline. */}
+          <span aria-hidden className="-mr-1">
+            {"\u200b"}
+          </span>
           <span className="truncate">
             <SelectPrimitive.Value placeholder={placeholder} />
           </span>

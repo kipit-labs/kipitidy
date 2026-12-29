@@ -1,6 +1,9 @@
+import { Cloud, HardDrive } from 'lucide-react';
 import { Sentence, SentenceInput, SentenceSelect } from 'kipitidy';
 
 const every = [{ value: 'day', label: 'day' }, { value: 'week', label: 'week' }, { value: 'month', label: 'month' }];
+const icon = (svg: React.ReactNode, name: string) => <span className="flex items-center gap-1.5 [&>svg]:size-4 [&>svg]:shrink-0">{svg}{name}</span>;
+const storages = [{ value: 'disk', label: icon(<HardDrive />, 'Local disk') }, { value: 's3', label: icon(<Cloud />, 'S3') }];
 
 export const Numbers = () => (
   <Sentence description="Leave empty to keep everything." className="max-w-md">
@@ -12,6 +15,11 @@ export const WithSelect = () => (
   <Sentence>
     Back up every <SentenceSelect aria-label="Frequency" options={every} defaultValue="week" /> and keep the
     last <SentenceInput type="number" min={1} suffix="copies" aria-label="Copies kept" defaultValue={7} />.
+  </Sentence>
+);
+export const WithIcon = () => (
+  <Sentence>
+    Back up to <SentenceSelect aria-label="Storage" options={storages} defaultValue="disk" /> every <SentenceSelect aria-label="Frequency" options={every} defaultValue="day" />.
   </Sentence>
 );
 export const Empty = () => (
