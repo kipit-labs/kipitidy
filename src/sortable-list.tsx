@@ -99,22 +99,25 @@ function SortableList<T>({
   }
 
   return (
-    <DndContext
-      sensors={sensors}
-      collisionDetection={closestCenter}
-      onDragEnd={end}
-      accessibility={{ announcements, screenReaderInstructions: { draggable: m.instructions } }}
-    >
-      <SortableContext items={shown} strategy={verticalListSortingStrategy} disabled={disabled}>
-        <ul data-slot="sortable-list" aria-label={label} className={className}>
-          {shown.map((id) => (
-            <Row key={id} id={id} label={handleLabel(name(id))} className={itemClassName} disabled={disabled}>
-              {(handle) => renderItem(byId.get(id)!, handle)}
-            </Row>
-          ))}
-        </ul>
-      </SortableContext>
-    </DndContext>
+    // One element: dnd-kit leaves hidden texts after the list, which a parent spacing its children would space too.
+    <div>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={end}
+        accessibility={{ announcements, screenReaderInstructions: { draggable: m.instructions } }}
+      >
+        <SortableContext items={shown} strategy={verticalListSortingStrategy} disabled={disabled}>
+          <ul data-slot="sortable-list" aria-label={label} className={className}>
+            {shown.map((id) => (
+              <Row key={id} id={id} label={handleLabel(name(id))} className={itemClassName} disabled={disabled}>
+                {(handle) => renderItem(byId.get(id)!, handle)}
+              </Row>
+            ))}
+          </ul>
+        </SortableContext>
+      </DndContext>
+    </div>
   )
 }
 

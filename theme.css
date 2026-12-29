@@ -310,3 +310,9 @@
   .stepper-orbit, .stepper-halo, .stepper-pop, .stepper-draw, .stepper-bump, .stepper-shake { animation: none; }
   .stepper-halo { opacity: 0; }
 }
+
+/* Reduced motion: dialogs, sheets, menus and tooltips just appear. Not "none", which would never end: SaveBar waits for
+   the end to leave. Spinners and skeletons keep moving, they say something is going on. */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-in"], [class*="animate-out"] { animation-duration: 0.01ms; }
+}

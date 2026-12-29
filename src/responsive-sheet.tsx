@@ -29,11 +29,14 @@ function ResponsiveSheetContent({
   children,
   desktop = "dialog",
   showCloseButton = true,
+  closeLabel = "Close",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /** From `md`: a centred dialog, or a panel on the right. */
   desktop?: "dialog" | "right"
   showCloseButton?: boolean
+  /** The close button's name. */
+  closeLabel?: string
 }) {
   return (
     <DialogPrimitive.Portal>
@@ -57,7 +60,7 @@ function ResponsiveSheetContent({
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">{children}</div>
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="responsive-sheet-close" asChild>
-            <Button variant="ghost" className="absolute top-3 right-3 bg-popover" size="icon-sm" aria-label="Close">
+            <Button variant="ghost" className="absolute top-3 right-3 bg-popover" size="icon-sm" aria-label={closeLabel}>
               <XIcon />
             </Button>
           </DialogPrimitive.Close>

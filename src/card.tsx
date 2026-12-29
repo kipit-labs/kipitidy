@@ -32,9 +32,19 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({
+  level = 2,
+  className,
+  ...props
+}: React.ComponentProps<"h2"> & {
+  /** The heading's level: 2, right under the page's h1, unless the card sits in a section with its own title. */
+  level?: 1 | 2 | 3 | 4 | 5 | 6
+}) {
+  const child = React.isValidElement(props.children) ? props.children.type : undefined
+  // An app that already puts a heading in keeps that one: headings don't nest.
+  const Heading = (/^h[1-6]$/.test(String(child)) ? "div" : `h${level}`) as "h2"
   return (
-    <div
+    <Heading
       data-slot="card-title"
       className={cn(
         "font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
