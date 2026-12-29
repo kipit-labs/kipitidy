@@ -42,6 +42,7 @@ export * from "./loading.js";
 export * from "./message.js";
 export * from "./meta.js";
 export * from "./mono.js";
+export * from "./otp-input.js";
 export * from "./page-focus.js";
 export * from "./page-header.js";
 export * from "./page-title.js";
