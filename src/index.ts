@@ -18,6 +18,7 @@ export * from "./command.js";
 export * from "./confirm-dialog.js";
 export * from "./context-menu.js";
 export * from "./copy-button.js";
+export * from "./critter.js";
 export * from "./cron-field.js";
 export * from "./danger-zone.js";
 export * from "./date-field.js";

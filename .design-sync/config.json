@@ -51,6 +51,7 @@
     "IconTile": "../groups/layout.md",
     "Avatar": "../groups/layout.md",
     "PersonAvatar": "../groups/layout.md",
+    "Critter": "../groups/layout.md",
     "PersonRow": "../groups/layout.md",
     "StatCard": "../groups/feedback.md",
     "EmptyState": "../groups/feedback.md",
