@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
+import { ArrowLeftIcon } from "lucide-react"
 
 import {
   Breadcrumb,
@@ -17,8 +18,8 @@ import { SidebarTrigger } from "./sidebar.js"
 type TopBarCrumb = { label: React.ReactNode; link?: React.ReactElement }
 
 /**
- * A page's top bar, sticky: sidebar button, breadcrumb and actions. On phones only the current crumb shows. The
- * breadcrumb stands in for a visible title, so the bar gives screen readers an `sr-only` h1: `title`, else the last
+ * A page's top bar, sticky: sidebar button, breadcrumb and actions. On phones only the current crumb shows, after an
+ * arrow back to the closest crumb with a `link`. The breadcrumb stands in for a visible title, so the bar gives screen readers an `sr-only` h1: `title`, else the last
  * crumb's label when it is a string. Needs a `SidebarProvider` (`AppShell` has one) unless `trigger` is false.
  */
 function TopBar({
@@ -40,6 +41,7 @@ function TopBar({
 }) {
   const current = crumbs[crumbs.length - 1]?.label
   const heading = title ?? (typeof current === "string" ? current : undefined)
+  const parent = crumbs.slice(0, -1).filter((c) => c.link).pop()
   const md = trigger === "md" && "max-md:hidden"
   return (
     <header
@@ -60,6 +62,20 @@ function TopBar({
         )}
         <Breadcrumb className="min-w-0 flex-1">
           <BreadcrumbList className="flex-nowrap">
+            {parent?.link && (
+              <BreadcrumbItem className="sm:hidden">
+                <BreadcrumbLink asChild className="-my-2 -ml-1 p-2">
+                  {React.cloneElement(
+                    parent.link,
+                    undefined,
+                    <>
+                      <ArrowLeftIcon className="size-4" aria-hidden />
+                      <span className="sr-only">{parent.label}</span>
+                    </>
+                  )}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+            )}
             {crumbs.map((crumb, i) => {
               const last = i === crumbs.length - 1
               return (
@@ -79,7 +95,7 @@ function TopBar({
             })}
           </BreadcrumbList>
         </Breadcrumb>
-        {actions && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
+        {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
       </div>
     </header>
   )

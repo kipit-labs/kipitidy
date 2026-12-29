@@ -55,7 +55,8 @@ function TabsList({
     }
     center()
     const observer = new MutationObserver(center)
-    observer.observe(list, { subtree: true, attributeFilter: ["data-state"] })
+    // childList: a tab that shows up later pushes the active one away.
+    observer.observe(list, { subtree: true, childList: true, attributeFilter: ["data-state"] })
     // Tabs widen once the web font replaces the fallback: center again then.
     const resize = new ResizeObserver(center)
     for (const tab of list.children) resize.observe(tab)
