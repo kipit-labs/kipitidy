@@ -160,6 +160,43 @@
   }
 }
 
+/* Touch: a control smaller than 44px takes the taps up to 22px from its centre, by an area nobody sees. In a row, the
+   area stops halfway to a sibling, or at the control's edge when no gap class tells how far that is. In a column or a
+   grid it stops there above and below too; in a row that may wrap, short of the next line's controls.
+   `components`: any position utility on the control wins. */
+@layer components {
+  @media (pointer: coarse) {
+    .touch-target {
+      --touch-side: 0px;
+      position: relative;
+    }
+    .touch-target::before {
+      content: "";
+      position: absolute;
+      /* The percentages are of the box inside the border, so the sibling's side adds that 1px back. */
+      top: max(min(0px, 50% - 22px), var(--touch-top, var(--touch-y, -22px)) - 1px);
+      bottom: max(min(0px, 50% - 22px), var(--touch-y, -22px) - 1px);
+      left: max(min(0px, 50% - 22px), var(--touch-left, -22px) - 1px);
+      right: max(min(0px, 50% - 22px), var(--touch-right, -22px) - 1px);
+    }
+    :is(.gap-0\.5, .gap-x-0\.5, .space-x-0\.5, .gap-y-0\.5, .space-y-0\.5) > .touch-target { --touch-side: -1px; }
+    :is(.gap-1, .gap-x-1, .space-x-1, .gap-y-1, .space-y-1) > .touch-target { --touch-side: -2px; }
+    :is(.gap-1\.5, .gap-x-1\.5, .space-x-1\.5, .gap-y-1\.5, .space-y-1\.5) > .touch-target { --touch-side: -3px; }
+    :is(.gap-2, .gap-x-2, .space-x-2, .gap-y-2, .space-y-2) > .touch-target { --touch-side: -4px; }
+    :is(.gap-2\.5, .gap-x-2\.5, .space-x-2\.5, .gap-y-2\.5, .space-y-2\.5) > .touch-target { --touch-side: -5px; }
+    :is(.gap-3, .gap-x-3, .space-x-3, .gap-y-3, .space-y-3) > .touch-target { --touch-side: -6px; }
+    :is(.gap-4, .gap-x-4, .space-x-4, .gap-y-4, .space-y-4, .gap-5, .gap-6, .gap-8) > .touch-target { --touch-side: -8px; }
+    .touch-target:not(:first-child) { --touch-left: var(--touch-side); }
+    .touch-target:not(:last-child) { --touch-right: var(--touch-side); }
+    .flex-wrap > .touch-target:not(:only-child) { --touch-y: calc(2 * var(--touch-side)); }
+    :is(.flex-col, .flex-col-reverse, .grid, [class*="space-y-"]) > .touch-target:not(:only-child) { --touch-y: var(--touch-side); }
+    /* A narrow card puts its actions 4px under the description, which may hold a link. */
+    [data-slot="card-description"] ~ [data-slot="card-action"] > .touch-target { --touch-top: -2px; }
+    /* Out of the row: placed over it, not beside its siblings. */
+    .touch-target:is(.absolute, .fixed) { --touch-left: initial; --touch-right: initial; --touch-y: initial; }
+  }
+}
+
 /* Toasts: tinted by type with an accent bar and a colored icon/title; descriptions read as secondary text. */
 [data-sonner-toaster] [data-sonner-toast] {
   --tone: var(--muted-foreground);

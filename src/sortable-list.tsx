@@ -142,7 +142,7 @@ function Row({
       disabled={disabled}
       data-slot="sortable-handle"
       // touch-none: a finger on the handle drags the row instead of scrolling the page.
-      className="-m-1 grid shrink-0 cursor-grab touch-none place-items-center rounded-md p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50"
+      className="touch-target -m-1 grid shrink-0 cursor-grab touch-none place-items-center rounded-md p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50"
     >
       <GripVerticalIcon className="size-4" />
     </button>
