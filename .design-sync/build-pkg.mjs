@@ -7,7 +7,7 @@ import { build } from "vite";
 
 execFileSync("node_modules/.bin/tsc", ["-p", ".design-sync/pkg/tsconfig.json"], { stdio: "inherit" });
 
-const css = `@import "tailwindcss";\n` + readFileSync("theme.css", "utf8").replace(/^@import "@fontsource.*\n/gm, "").replace(/^@source "\.\/dist";\n/m, "");
+const css = `@import "tailwindcss";\n` + readFileSync("theme.css", "utf8").replace(/^@import "@fontsource.*\n/gm, "").replace('"./critter.css"', '"../../../critter.css"').replace(/^@source "\.\/dist";\n/m, "");
 const safelist = `
 @source "../../../src";
 @source "../../previews";

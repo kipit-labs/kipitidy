@@ -1,6 +1,7 @@
 /* kipitidy theme: import it after tailwindcss. */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./critter.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource-variable/geist-mono";
@@ -271,46 +272,4 @@
 @media (prefers-reduced-motion: reduce) {
   .stepper-orbit, .stepper-halo, .stepper-pop, .stepper-draw, .stepper-bump, .stepper-shake { animation: none; }
   .stepper-halo { opacity: 0; }
-}
-
-/* Critter: the drawing comes from src/critter-svg.ts, its colours and motion from here. */
-.critter {
-  container-type: size;
-  --critter-skin: var(--critter-on-light);
-}
-.dark .critter {
-  --critter-skin: var(--critter);
-}
-.critter-tile { fill: var(--critter-tile-on-light); }
-.dark .critter-tile { fill: color-mix(in srgb, var(--critter) 17%, #101014); }
-.critter-body { fill: var(--critter-skin); }
-.critter-light { fill: color-mix(in srgb, var(--critter-skin) 60%, #fff); }
-.critter-dark { fill: color-mix(in srgb, var(--critter-skin) 72%, #000); }
-.critter-spikes {
-  stroke: var(--critter-skin);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-}
-.critter-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-/* Too small for a mouth: bigger eyes, in the middle of the face. */
-@container (width <= 24px) {
-  .critter-detail { display: none; }
-  .critter-eyes {
-    translate: 0 1.4px;
-    scale: 1.2;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .critter:hover .critter-body { animation: critter-hop 450ms ease; }
-  .critter:hover .critter-eyes { animation: critter-blink 700ms ease; }
-}
-@keyframes critter-hop {
-  40% { transform: translateY(-1.5px); }
-}
-@keyframes critter-blink {
-  30%, 50% { transform: scaleY(1); }
-  40% { transform: scaleY(0.1); }
 }
