@@ -5,7 +5,7 @@ Neutral, compact, shadcn-based UI. Monochrome primary, soft rounded corners, Gei
 ## Setup
 
 - Everything lives on `window.Kipitidy`, including subparts (`CardHeader`, `DialogContent`, `SidebarMenuButton`), every `lucide-react` icon (`Plus`, `Trash2`) and sonner's `toast`.
-- Wrap each screen once in `<TooltipProvider>`, or `Tooltip` and `Tip` throw.
+- Wrap each screen once in `<TooltipProvider>`, so moving from one tooltip to the next shows it at once.
 - Mount `<Toaster />` once when using `toast.success(...)` or `toast.error(...)`.
 - Dark mode: add class `dark` to `<html>` or a wrapper. Do not write `dark:` overrides for colours, tokens already flip.
 
@@ -13,7 +13,7 @@ Neutral, compact, shadcn-based UI. Monochrome primary, soft rounded corners, Gei
 
 - Forms: `FloatingInput`, `FloatingTextarea`, `FloatingSelect` (label inside the field) over `Label` + `Input`. Use the plain pair only in dense settings rows.
 - One to three linked settings that read as a rule: a `Sentence` with `SentenceInput` and `SentenceSelect` between its words. Unrelated settings stay floating fields.
-- Tooltips: `<Tip content="...">` around one element, not the `Tooltip` parts and never a native `title`.
+- Tooltips: `<Tip content="...">` around one element, not the `Tooltip` parts and never a native `title`. An icon-only `Button` or `Toggle` shows its `aria-label` by itself: no `Tip` around it.
 - Tab-like switch of a view: `Segmented`, or `Tabs` with panels. Multi-step progress: `Stepper`. Waiting: `Spinner`, `Skeleton`, or `loading` on the button.
 - Destructive actions: `Button variant="destructive"` inside `AlertDialog`. Side forms: `Sheet`. Short forms: `Dialog`.
 

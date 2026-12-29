@@ -279,7 +279,7 @@ function SidebarTrigger({
   label = "Toggle sidebar",
   ...props
 }: React.ComponentProps<typeof Button> & {
-  /** Screen-reader text of the button. */
+  /** The button's name, shown as its tooltip. */
   label?: string
 }) {
   const { toggleSidebar } = useSidebar()
@@ -290,6 +290,7 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
+      aria-label={label}
       className={cn(className)}
       onClick={(event) => {
         onClick?.(event)
@@ -298,7 +299,6 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon />
-      <span className="sr-only">{label}</span>
     </Button>
   )
 }

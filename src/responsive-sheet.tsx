@@ -57,9 +57,8 @@ function ResponsiveSheetContent({
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">{children}</div>
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="responsive-sheet-close" asChild>
-            <Button variant="ghost" className="absolute top-3 right-3 bg-popover" size="icon-sm">
+            <Button variant="ghost" className="absolute top-3 right-3 bg-popover" size="icon-sm" aria-label="Close">
               <XIcon />
-              <span className="sr-only">Close</span>
             </Button>
           </DialogPrimitive.Close>
         )}

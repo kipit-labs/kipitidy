@@ -77,10 +77,9 @@ function DialogContent({
               variant="ghost"
               className="absolute top-2 right-2"
               size="icon-sm"
+              aria-label={closeLabel}
             >
-              <XIcon
-              />
-              <span className="sr-only">{closeLabel}</span>
+              <XIcon />
             </Button>
           </DialogPrimitive.Close>
         )}

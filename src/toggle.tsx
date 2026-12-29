@@ -5,6 +5,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Toggle as TogglePrimitive } from "radix-ui"
 
+import { NameTip } from "./name-tip.js"
+import { Tipped } from "./tooltip-context.js"
+
 // Sizes are Button's (button.tsx), so the two line up side by side. Pressed swaps text and background, in both themes:
 // a hovered one only gets a grey. An app restyles it with `aria-pressed:` classes, so no `dark:` one here applies then.
 const toggleVariants = cva(
@@ -36,20 +39,46 @@ const toggleVariants = cva(
   }
 )
 
+/** Whether something to render holds a text, as far as elements tell. */
+const hasText = (node: React.ReactNode): boolean =>
+  React.Children.toArray(node).some((x) => (React.isValidElement<React.PropsWithChildren>(x) ? hasText(x.props.children) : true))
+
 function Toggle({
   className,
   variant = "default",
   size = "default",
+  tooltip = true,
+  title,
   ...props
 }: React.ComponentProps<typeof TogglePrimitive.Root> &
-  VariantProps<typeof toggleVariants>) {
-  return (
-    <TogglePrimitive.Root
+  VariantProps<typeof toggleVariants> & {
+    /** One showing an icon alone has its `title`, else its `aria-label`, as a tooltip; false leaves it off. */
+    tooltip?: boolean
+  }) {
+  // An icon alone in a size for texts counts: there was no icon size before 0.22.
+  const isIcon = size?.startsWith("icon") || (!props.asChild && !hasText(props.children))
+  const iconTitle = isIcon ? title : undefined
+  if (iconTitle) props["aria-label"] ??= iconTitle
+  const toggle = (
+    <Root
       data-slot="toggle"
       className={cn(toggleVariants({ variant, size, className }))}
+      title={iconTitle ? undefined : title}
       {...props}
     />
   )
+  if (!isIcon || !tooltip) return toggle
+  return (
+    <NameTip title={iconTitle} name={props["aria-label"]}>
+      {toggle}
+    </NameTip>
+  )
+}
+
+/** Radix's, whose data-state (on, off) a tooltip around it would replace by its own (closed, delayed-open). */
+function Root({ "data-state": state, ...props }: React.ComponentProps<typeof TogglePrimitive.Root> & { "data-state"?: string }) {
+  const tipped = React.useContext(Tipped)
+  return <TogglePrimitive.Root {...(state !== undefined && !tipped && { "data-state": state })} {...props} />
 }
 
 export { Toggle, toggleVariants }
