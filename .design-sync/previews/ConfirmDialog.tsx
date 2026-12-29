@@ -8,3 +8,13 @@ export const Default = () => (
     onConfirm={() => {}}
   />
 );
+
+export const TypeToConfirm = () => (
+  <ConfirmDialog
+    trigger={<Button variant="destructive">Delete project</Button>}
+    title="Delete project acme?"
+    description="All its containers, databases and volumes will be destroyed."
+    typeToConfirm="acme"
+    onConfirm={() => {}}
+  />
+);

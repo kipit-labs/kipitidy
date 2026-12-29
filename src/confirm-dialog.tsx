@@ -13,7 +13,53 @@ import {
   AlertDialogTrigger,
 } from "./alert-dialog.js"
 import { Button } from "./button.js"
-import { FloatingInput } from "./floating-input.js"
+import { splitLabel } from "./confirm-name.js"
+import { CopyButton } from "./copy-button.js"
+import { Input } from "./input.js"
+
+/**
+ * A field asking to type a name before something destructive. The name sits above it, to copy: a click on it selects
+ * it, for pages served without HTTPS, where browsers give no clipboard to the button.
+ */
+function TypeToConfirm({
+  name,
+  label = `Type "${name}" to confirm`,
+  value,
+  onChange,
+  autoFocus,
+}: {
+  name: string
+  /** Quotes the name, which is then shown in its place. */
+  label?: string
+  value: string
+  onChange: (value: string) => void
+  autoFocus?: boolean
+}) {
+  const input = React.useRef<HTMLInputElement>(null)
+  const [before, after] = splitLabel(label, name)
+  return (
+    <div className="space-y-2">
+      <p className="text-sm">
+        {before}{" "}
+        <span className="inline-flex max-w-full items-center gap-0.5 rounded-md bg-muted pr-0.5 pl-1.5 align-middle">
+          <code className="min-w-0 py-0.5 font-mono break-all select-all">{name}</code>
+          <CopyButton value={name} onCopy={() => input.current?.focus()} />
+        </span>{" "}
+        {after}
+      </p>
+      <Input
+        ref={input}
+        aria-label={label}
+        autoComplete="off"
+        autoFocus={autoFocus}
+        spellCheck={false}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-11 rounded-xl px-4 font-mono"
+      />
+    </div>
+  )
+}
 
 /**
  * Asks before a destructive action. With typeToConfirm, the user must type
@@ -44,7 +90,7 @@ function ConfirmDialog({
   cancelLabel?: string
   destructive?: boolean
   typeToConfirm?: string
-  /** Label of the field typeToConfirm asks for; defaults to `Type "<name>" to confirm`. */
+  /** Label of the field typeToConfirm asks for, naming it; defaults to `Type "<name>" to confirm`. */
   typeToConfirmLabel?: string
   onConfirm: (typed: string) => void
   /** Shown between the header and the type-to-confirm field, e.g. options. */
@@ -83,13 +129,7 @@ function ConfirmDialog({
           </AlertDialogHeader>
           {children}
           {typeToConfirm && (
-            <FloatingInput
-              label={typeToConfirmLabel ?? `Type "${typeToConfirm}" to confirm`}
-              autoComplete="off"
-              autoFocus
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-            />
+            <TypeToConfirm autoFocus name={typeToConfirm} label={typeToConfirmLabel} value={typed} onChange={setTyped} />
           )}
           <AlertDialogFooter>
             <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
@@ -107,4 +147,4 @@ function ConfirmDialog({
   )
 }
 
-export { ConfirmDialog }
+export { ConfirmDialog, TypeToConfirm }
