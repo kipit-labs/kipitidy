@@ -3,8 +3,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 
+import { NameTip } from "./name-tip.js"
 import { Spinner } from "./spinner.js"
-import { Tip } from "./tooltip.js"
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -55,17 +55,24 @@ function Button({
   disabled,
   children,
   title,
+  tooltip = true,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
     /** Disables the button and puts a spinner in place of its leading icon. */
     loading?: boolean
+    /** An icon button shows its `title`, else its `aria-label`, as a tooltip; false leaves it off. */
+    tooltip?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
+  // InputGroupButton gives its size as data-size.
+  const isIcon = String((props as { "data-size"?: string })["data-size"] ?? size).startsWith("icon")
   // An icon button's title shows as a tooltip and names it for screen readers.
-  const iconTitle = size?.startsWith("icon") ? title : undefined
+  const iconTitle = isIcon ? title : undefined
   if (iconTitle) props["aria-label"] ??= iconTitle
+  // `<Button asChild><Link aria-label=…>`: the link has the name.
+  const childName = asChild && React.isValidElement<{ "aria-label"?: string }>(children) ? children.props["aria-label"] : undefined
 
   const button = (
     <Comp
@@ -93,7 +100,12 @@ function Button({
       )}
     </Comp>
   )
-  return <Tip content={iconTitle}>{button}</Tip>
+  if (!isIcon || !tooltip) return button
+  return (
+    <NameTip title={iconTitle} name={childName ?? props["aria-label"]}>
+      {button}
+    </NameTip>
+  )
 }
 
 export { Button, buttonVariants }
