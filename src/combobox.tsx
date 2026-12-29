@@ -114,7 +114,7 @@ export function Combobox({
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(i)}
-                className={cn("flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm", i === active && "bg-accent text-accent-foreground")}
+                className={cn("flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm active:bg-[color-mix(in_oklab,var(--accent),var(--foreground)_10%)] pointer-coarse:min-h-11", i === active && "bg-accent text-accent-foreground")}
               >
                 {item.icon}
                 <span className="flex-1 truncate">{item.label}</span>
