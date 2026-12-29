@@ -22,6 +22,7 @@ import {
   useSidebar,
 } from "./sidebar.js"
 import { TooltipProvider } from "./tooltip.js"
+import { useIsMobile } from "./use-mobile.js"
 
 type AppShellItem = {
   label: string
@@ -38,7 +39,7 @@ type AppShellItem = {
   badge?: React.ReactNode
   /** The badge for screen readers, read after the label (e.g. "3 requests"). Defaults to a string or number badge. */
   badgeLabel?: string
-  /** `false`: only in the sidebar (and the phone's "More" panel), not in the tab bar. Keep 4 or 5 tabs on it. */
+  /** `false`: only in the sidebar (and the phone's "More" sheet), not in the tab bar. Keep 3 or 4 tabs on it. */
   tab?: boolean
 }
 
@@ -83,7 +84,7 @@ const useLg = () =>
 
 /**
  * The app frame: a `Sidebar` from `md`, a bottom tab bar below it, both from one `nav`. Items with `tab: false`, the
- * `header` and the `footer` are reached on phones through a "More" tab that opens the sidebar as a sheet. Below `md` a
+ * `header` and the `footer` are reached on phones through a "More" tab that opens them in a sheet from the bottom. Below `md` a
  * spacer after the content keeps it clear of the tab bar; `--tab-bar-height` (theme.css, 0 from `md`) lets fixed bars
  * sit above it. A "Skip to content" link comes first, and the nav is one `<nav>` landmark at each breakpoint. The
  * sidebar has its own `TooltipProvider` for the icon rail's labels.
@@ -123,6 +124,11 @@ function AppShell({
   const items = nav.flatMap((group) => group.items)
   const tabs = items.filter((item) => item.tab !== false)
   const more = tabs.length < items.length || !!header || !!footer
+  const isMobile = useIsMobile()
+  // The phone's sheet holds what the tab bar doesn't.
+  const groups = isMobile
+    ? nav.map((group) => ({ ...group, items: group.items.filter((item) => item.tab === false) })).filter((group) => group.items.length > 0)
+    : nav
   const mainId = React.useId()
   const lg = useLg()
   const [open, setOpen] = React.useState(lg)
@@ -141,12 +147,12 @@ function AppShell({
         {skipLabel}
       </a>
       <TooltipProvider>
-        <Sidebar variant={variant} collapsible={collapse ? "icon" : undefined} mobileTitle={moreLabel}>
+        <Sidebar variant={variant} collapsible={collapse ? "icon" : undefined} mobileTitle={moreLabel} mobileSide="bottom">
           {/* Icon mode: the app's brand and footer are clipped to the rail rather than spilling over the content. */}
           {header && <SidebarHeader className="group-data-[collapsible=icon]:overflow-hidden">{header}</SidebarHeader>}
           <SidebarContent>
             <nav aria-label={navLabel}>
-              {nav.map((group, i) => (
+              {groups.map((group, i) => (
                 <SidebarGroup key={i}>
                   {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
                   <SidebarGroupContent>
@@ -168,7 +174,13 @@ function AppShell({
         <div aria-hidden className="h-(--tab-bar-height) shrink-0 md:hidden" />
       </SidebarInset>
       {(tabs.length > 0 || more) && (
-        <TabBar tabs={tabs} renderLink={renderLink} navLabel={navLabel} moreLabel={more ? moreLabel : undefined} />
+        <TabBar
+          tabs={tabs}
+          renderLink={renderLink}
+          navLabel={navLabel}
+          moreLabel={more ? moreLabel : undefined}
+          moreActive={!tabs.some(isHighlighted) && items.some(isHighlighted)}
+        />
       )}
     </SidebarProvider>
   )
@@ -219,11 +231,14 @@ function TabBar({
   renderLink,
   navLabel,
   moreLabel,
+  moreActive,
 }: {
   tabs: AppShellItem[]
   renderLink: AppShellRenderLink
   navLabel: string
   moreLabel?: string
+  /** The page is one of the "More" sheet's, and no tab stands for it. */
+  moreActive: boolean
 }) {
   const { openMobile, setOpenMobile } = useSidebar()
   return (
@@ -273,6 +288,8 @@ function TabBar({
             <button
               type="button"
               className={tabClass}
+              data-active={moreActive || undefined}
+              aria-current={moreActive || undefined}
               aria-haspopup="dialog"
               aria-expanded={openMobile}
               onClick={() => setOpenMobile(true)}
