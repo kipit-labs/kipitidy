@@ -1,4 +1,4 @@
-import { Button } from 'kipitidy';
+import { Button, FloatingInput } from 'kipitidy';
 import { Plus, Trash2, Settings } from 'lucide-react';
 
 export const Variants = () => (
@@ -30,5 +30,11 @@ export const States = () => (
   <div className="flex flex-wrap items-center gap-2">
     <Button loading>Saving</Button>
     <Button disabled>Unavailable</Button>
+  </div>
+);
+export const BesideAField = () => (
+  <div className="flex gap-2">
+    <FloatingInput label="Name" defaultValue="Billing API" />
+    <Button size="field">Save</Button>
   </div>
 );
