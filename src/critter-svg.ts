@@ -3,7 +3,7 @@
 // Faces are frozen: the order and length of these lists, and the order of the picks in `critterTraits`, decide who gets
 // which one. Changing them changes people's faces.
 
-/** On dark, on light, and the tile on light (on dark, the theme tints the tile from the first). */
+/** On dark, on light, and the tile on light (on dark, critter.css tints the tile from the first). */
 const colors = [
   ["#ff4fa3", "#ff4fa3", "#ffdeed"],
   ["#38bdf8", "#38bdf8", "#cbf2ff"],
@@ -123,7 +123,7 @@ export function critterTraits(id: string) {
 }
 
 /**
- * The critter of an id: what goes in a `viewBox="0 0 26 26"` svg, and its colours. The `.critter` rules of theme.css
+ * The critter of an id: what goes in a `viewBox="0 0 26 26"` svg, and its colours. The `.critter` rules of critter.css
  * paint it. The id only picks shapes and never ends up in the markup.
  */
 export function critterSvg(id: string) {

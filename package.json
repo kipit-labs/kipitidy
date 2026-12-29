@@ -11,6 +11,7 @@
   "packageManager": "pnpm@10.34.5",
   "files": [
     "dist",
+    "critter.css",
     "theme.css"
   ],
   "sideEffects": [
@@ -21,6 +22,7 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./critter.css": "./critter.css",
     "./theme.css": "./theme.css",
     "./*": {
       "types": "./dist/*.d.ts",
