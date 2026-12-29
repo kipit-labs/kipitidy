@@ -1,6 +1,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { numberOnly } from "./number-only.js"
+
 type FloatingInputProps = Omit<React.ComponentProps<"input">, "placeholder" | "size"> & {
   label: string
   /** "sm" is a compact field for toolbars. */
@@ -71,6 +73,7 @@ function FloatingInput({
             inputClassName
           )}
           {...props}
+          {...numberOnly(props)}
           aria-invalid={error ? true : props["aria-invalid"]}
         />
         <label

@@ -1,6 +1,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { numberOnly } from "./number-only.js"
+
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
@@ -11,6 +13,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className
       )}
       {...props}
+      {...numberOnly({ ...props, type })}
     />
   )
 }
