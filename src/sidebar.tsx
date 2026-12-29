@@ -155,6 +155,7 @@ function Sidebar({
   children,
   dir,
   mobileTitle = "Sidebar",
+  mobileSide = side,
   ...props
 }: React.ComponentProps<"div"> & {
   side?: "left" | "right"
@@ -162,6 +163,8 @@ function Sidebar({
   collapsible?: "offcanvas" | "icon" | "none"
   /** The phone sheet's name for screen readers. */
   mobileTitle?: string
+  /** Where the phone sheet comes from, `side` by default. `"bottom"`: as tall as its content, up to most of the screen. */
+  mobileSide?: "left" | "right" | "bottom"
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
   // The phone sheet has no Radix trigger, so it gives focus back to whatever opened it by hand.
@@ -191,17 +194,20 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          className="bg-sidebar p-0 text-sidebar-foreground outline-none data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:rounded-t-xl data-[side=bottom]:pb-[env(safe-area-inset-bottom)] data-[side=left]:w-(--sidebar-width) data-[side=right]:w-(--sidebar-width) [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
             } as React.CSSProperties
           }
-          side={side}
+          side={mobileSide}
           aria-describedby={undefined}
-          onOpenAutoFocus={() => {
+          onOpenAutoFocus={(event) => {
             opener.current = document.activeElement as HTMLElement | null
             followedLink.current = false
+            // Radix skips links: it would start on the user's menu, at the very bottom.
+            event.preventDefault()
+            ;(event.currentTarget as HTMLElement).focus()
           }}
           // A link chosen in the sheet opens a page that places the focus itself: don't pull it back to the opener.
           onClickCapture={(event) => {
@@ -215,7 +221,7 @@ function Sidebar({
           <SheetHeader className="sr-only">
             <SheetTitle>{mobileTitle}</SheetTitle>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -542,7 +548,8 @@ function SidebarMenuButton({
     />
   )
 
-  if (!tooltip) {
+  // None on a phone: it would never show, and still take the first Escape from the sheet.
+  if (!tooltip || isMobile) {
     return button
   }
 
@@ -558,7 +565,7 @@ function SidebarMenuButton({
       <TooltipContent
         side="right"
         align="center"
-        hidden={state !== "collapsed" || isMobile}
+        hidden={state !== "collapsed"}
         {...tooltip}
       />
     </Tooltip>
