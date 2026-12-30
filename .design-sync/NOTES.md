@@ -20,7 +20,7 @@ Previews lean on two tricks: `Tip` opens through `autoFocus` (it has no `open` p
 - `build-pkg.mjs` strips `@fontsource` imports from `theme.css` and appends a utility safelist. New font imports or utilities used by designs need that script updated.
 - `pkg/index.ts` re-exports `src/index.ts`, and `config.json` lists subparts in `componentSrcMap`. A new component goes in `src/index.ts`; a new subpart in `componentSrcMap` too.
 - `playwright` in `.ds-sync` is pinned to 1.64.0 for the cached chromium build.
-- Keycloak and Forgejo adapters in the ops repo copy these tokens into `design-system/tokens.css` by hand, so token changes need applying there too.
+- Adapters outside this repo copy these tokens by hand, so token changes need applying there too.
 
 ## Auth
 

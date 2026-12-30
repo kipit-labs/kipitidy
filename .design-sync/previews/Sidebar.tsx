@@ -9,7 +9,7 @@ const items = [
 export const AppShell = () => (
   <SidebarProvider className="min-h-[420px]">
     <Sidebar collapsible="none" className="border-r">
-      <SidebarHeader className="px-4 py-3 font-display text-lg font-bold">homelab</SidebarHeader>
+      <SidebarHeader className="px-4 py-3 font-display text-lg font-bold">acme</SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>

@@ -5,7 +5,7 @@ const nav = [{ items: [{ href: '#', label: 'Projects', icon: FolderKanban, activ
 export const Default = () => (
   <AppShell
     nav={nav}
-    header={<SidebarBrand logo={<Server />} name="homelab" version="1.4.0" />}
+    header={<SidebarBrand logo={<Server />} name="acme" version="1.4.0" />}
     footer={
       <SidebarUser person={{ id: 'jane', name: 'Jane' }} detail="jane@example.com" label="Jane, account menu">
         <DropdownMenuItem><UserRound />Account</DropdownMenuItem>
