@@ -1,13 +1,14 @@
 # kipitidy
 
-`@kipit-labs/kipitidy` on npm: the kipit-labs UI kit (shadcn-based React components + Tailwind v4 theme). Main
-consumer: kipitiny (`kipit-labs/kipitiny`, `web/`).
+`@kipit-labs/kipitidy` on npm: the kipit-labs UI kit (shadcn-based React components + Tailwind v4 theme). Every
+kipit-labs app uses it: kipitchat, kipitdocs, kipitfit, kipitiny, kipitrek, kipitshare and kipitspend in `web/`, kipitid
+in `web/app`, `web/accounts` and `web/social`. So do apps outside the org.
 
 ## Rules
 - One flat `src/`: one file per component, exported from `src/index.ts` (and reachable as `@kipit-labs/kipitidy/<file>`).
 - Relative imports with `.js` (`"./button.js"`): tsc doesn't rewrite `@/` aliases in `dist/`. After `shadcn add`,
   turn its `@/x` imports into `./x.js`.
-- No product code or branding: no kipitiny logo, API, routes or wording. Kit-level only.
+- No product code or branding: no app's logo, API, routes or wording. Kit-level only.
 - Tokens, fonts and kit CSS live in `theme.css`; `@source "./dist"` there makes the consumer's Tailwind scan the
   components. Consumers do `@import "tailwindcss"; @import "@kipit-labs/kipitidy/theme.css";`.
 - `react`, `react-dom`, `sonner`, `next-themes` and `tailwindcss` are peers: they hold app-wide state (contexts, the
@@ -15,7 +16,9 @@ consumer: kipitiny (`kipit-labs/kipitiny`, `web/`).
 - `recharts` is an optional peer: the app passes its own charts into `ChartContainer`, so both must share one copy;
   apps without charts don't install it. Same for CodeMirror (`@codemirror/*`, `@lezer/highlight`) and `HtmlEditor`:
   two copies of `@codemirror/state` break its extensions.
-- A renamed or removed export, prop or token is breaking: `feat!:` / `fix!:`, and the PR says what kipitiny must change.
+- A renamed or removed export, prop or token is breaking: `feat!:` / `fix!:`, and the PR says what each app that uses it must
+  change (grep them all, not only kipitiny). `@kipit-labs/accounts` and `@kipit-labs/social` accept any version below
+  1.0.0, so nothing warns their users about a breaking minor: check those two first.
 - The Claude Design sync lives in `.design-sync/` (read its `NOTES.md` before touching it).
 
 ## Commands

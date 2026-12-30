@@ -1,6 +1,6 @@
 ---
 name: release
-description: Cut a kipitidy release — bump `version` in package.json in a `chore(release): X.Y.Z` PR and merge it; the release workflow tags, publishes to npm and creates the GitHub release; then bump kipitiny. Use when the user says "release", "cut a release", "publish", or invokes /release [version|major|minor|patch].
+description: Cut a kipitidy release — bump `version` in package.json in a `chore(release): X.Y.Z` PR and merge it; the release workflow tags, publishes to npm and creates the GitHub release; then bump the apps. Use when the user says "release", "cut a release", "publish", or invokes /release [version|major|minor|patch].
 ---
 
 # Release
@@ -28,7 +28,7 @@ Tags are bare semver, no `v` prefix: `0.6.0`, not `v0.6.0`.
    New version must be greater than the last tag and not already on npm (`npm view @kipit-labs/kipitidy versions`).
 
 3. **Confirm with the user** before touching anything: last tag → new version, the commit subjects included, and
-   every breaking change with what kipitiny must change. Wait for a yes.
+   every breaking change with what each app using it must change. Wait for a yes.
 
 4. **Commit on a branch, open the PR, auto-merge it:**
    ```sh
@@ -52,9 +52,10 @@ Tags are bare semver, no `v` prefix: `0.6.0`, not `v0.6.0`.
    review first: the version page says "Validating" and `npm view` returns 404 for a few minutes. Poll the registry
    (every 30s) until it is live before step 7.
 
-7. **Bump kipitiny** (ask first): in a kipitiny worktree on `fix/kipitidy-X.Y.Z` (`feat/...` when kipitiny needs code
+7. **Bump the apps** (ask which first; a breaking release needs every app it touches). For kipitiny: in a worktree on `fix/kipitidy-X.Y.Z` (`feat/...` when kipitiny needs code
    changes for a breaking release), `cd web && pnpm add @kipit-labs/kipitidy@X.Y.Z`, apply the breaking changes,
    `pnpm build`, then a PR `fix(deps): kipitidy X.Y.Z` (or `feat: ...`) whose body links the kipitidy release.
+   Same for the other apps; in kipitid, `web/accounts` and `web/social` list the kit as a peer dependency too.
 
 ## If something goes wrong
 
@@ -64,5 +65,5 @@ Tags are bare semver, no `v` prefix: `0.6.0`, not `v0.6.0`.
   skips an already published version and creates the missing release.
 - npm refuses the publish (`ENEEDAUTH`, 404 on PUT): the trusted publisher on npmjs.com must name `kipit-labs/kipitidy`
   and workflow `release.yml`. Tell the user; don't add a token.
-- Never move or delete a pushed tag, and never `npm unpublish`, without the user's explicit go-ahead: kipitiny's
-  lockfile pins published versions. A bad release is fixed by a new one (`npm deprecate` the bad one if asked).
+- Never move or delete a pushed tag, and never `npm unpublish`, without the user's explicit go-ahead: the apps'
+  lockfiles pin published versions. A bad release is fixed by a new one (`npm deprecate` the bad one if asked).
