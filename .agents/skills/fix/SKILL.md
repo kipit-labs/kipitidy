@@ -13,8 +13,8 @@ Input: a GitHub issue (`gh issue view <n> --comments`) or a description of the b
 2. **Reproduce** the bug where it shows: kipitiny demo mode or the component's design-sync preview, per the feature
    skill's phase 3 setup, with a screenshot or the exact steps. Can't reproduce: say so with what you tried, and ask
    before changing code.
-3. **Fix** the root cause once, on a `fix/<short-name>` branch from `main`: grep `src/` and kipitiny's usage of what you
-   change. A behavior change kipitiny relies on is breaking (`fix!:`). `pnpm build` and `pnpm design:build` green.
+3. **Fix** the root cause once, on a `fix/<short-name>` branch from `main`: grep `src/` and every app's usage of what you
+   change (feature skill, phase 1). A behavior change an app relies on is breaking (`fix!:`). `pnpm build` and `pnpm design:build` green.
 4. **Check in real usage** (feature skill, phase 3): the reproduction is now fixed, and the other screens using that
    component still look and behave the same, in light and dark.
 5. **Report.** PR body: `Fixes #<n>` when the input was an issue, a short **What** (the bug and its root cause), and
