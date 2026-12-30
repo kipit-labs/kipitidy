@@ -1,6 +1,8 @@
 import * as React from "react"
 
 const LAYER = "[role=dialog], [role=alertdialog], [role=menu], [role=listbox]"
+/** A dialog or sheet: it gives the focus back to its trigger once closed, even when nothing in it had it. */
+const MODAL = "[role=dialog][data-state], [role=alertdialog][data-state]"
 
 /** The page's heading, shown (on phones a column can be hidden): its h1, else its first h2. The install card isn't the page. */
 function shownHeading() {
@@ -54,10 +56,14 @@ export function usePageFocus(path: string) {
     if (last.current === path) return
     last.current = path
     const at = document.activeElement
-    if (at && at !== document.body && at !== before.current) return // the new page took it
+    // The new page took it, unless it is in a dialog: one closing takes it back from the new page's autoFocus.
+    if (at && at !== document.body && at !== before.current && !at.closest(LAYER)) return
 
     let stop = () => {}
-    const layer = at?.closest<HTMLElement>(LAYER)
+    // The button that sent a dialog's form, disabled meanwhile, loses the focus to the body: the dialog is the one on top.
+    const layer =
+      at?.closest<HTMLElement>(LAYER) ??
+      (at === document.body ? [...document.querySelectorAll<HTMLElement>(MODAL)].at(-1) : undefined)
     let checks = 20 // a second at most: a layer can be left open, or stay mounted once closed
     let gone = !layer
     let pressed: Node | null = null
