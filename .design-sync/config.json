@@ -48,6 +48,7 @@
     "Command": "../groups/forms.md",
     "Section": "../groups/layout.md",
     "SettingsGroup": "../groups/layout.md",
+    "ThemeEditor": "../groups/layout.md",
     "Meta": "../groups/layout.md",
     "IconTile": "../groups/layout.md",
     "Avatar": "../groups/layout.md",
@@ -362,6 +363,9 @@
       "cardMode": "column"
     },
     "SettingsGroup": {
+      "cardMode": "column"
+    },
+    "ThemeEditor": {
       "cardMode": "column"
     },
     "SaveBar": {
