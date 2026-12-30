@@ -6,6 +6,7 @@ import { renderToString } from "react-dom/server";
 
 const { critterSvg, critterTraits } = await import("../dist/critter-svg.js");
 const { Critter } = await import("../dist/critter.js");
+const { PersonAvatar } = await import("../dist/person-avatar.js");
 
 // If this fails, everyone's face changed. That is never a side effect: don't update the values to make it pass.
 test("faces stay the same", () => {
@@ -32,4 +33,13 @@ test("named by its title, decorative without one, and the id stays out of the pa
   assert.match(named, /role="img"[^>]*><title>Ana<\/title>/);
   assert.doesNotMatch(named, /<b>|&lt;b/);
   assert.match(renderToString(h(Critter, { id: "x" })), /aria-hidden="true"/);
+});
+
+test("a person's face comes from their avatarId, else their id", () => {
+  const face = (person) => renderToString(h(PersonAvatar, { person }));
+  assert.notEqual(face({ id: "local-1" }), face({ id: "local-2" }));
+  assert.equal(face({ id: "local-1", avatarId: "ana" }), face({ id: "local-2", avatarId: "ana" }));
+  assert.equal(face({ id: "local-1", avatarId: "ana" }), face({ id: "ana" }));
+  // An API may send "" for someone without one: they must not all share a face.
+  assert.equal(face({ id: "local-1", avatarId: "" }), face({ id: "local-1" }));
 });
