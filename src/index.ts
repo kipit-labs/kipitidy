@@ -57,6 +57,7 @@ export * from "./segmented.js";
 export * from "./select.js";
 export * from "./sentence.js";
 export * from "./separator.js";
+export * from "./settings-group.js";
 export * from "./sheet.js";
 export * from "./sidebar-brand.js";
 export * from "./sidebar-switcher.js";

@@ -47,6 +47,7 @@
     "CheckboxField": "../groups/forms.md",
     "Command": "../groups/forms.md",
     "Section": "../groups/layout.md",
+    "SettingsGroup": "../groups/layout.md",
     "Meta": "../groups/layout.md",
     "IconTile": "../groups/layout.md",
     "Avatar": "../groups/layout.md",
@@ -214,6 +215,7 @@
     "SelectSeparator": null,
     "SelectTrigger": null,
     "SelectValue": null,
+    "SettingRow": null,
     "SentenceInput": null,
     "SentenceSelect": null,
     "SheetClose": null,
@@ -357,6 +359,9 @@
       "cardMode": "column"
     },
     "PageHeader": {
+      "cardMode": "column"
+    },
+    "SettingsGroup": {
       "cardMode": "column"
     },
     "SaveBar": {
