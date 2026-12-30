@@ -10,7 +10,7 @@ export const Default = () => (
     nav={nav}
     header={
       <>
-        <SidebarBrand logo={<Server />} name="homelab" version="1.4.0" />
+        <SidebarBrand logo={<Server />} name="acme" version="1.4.0" />
         <SidebarSwitcher icon={Home} name="Home" label="Workspace: Home. Switch workspace">
           <DropdownMenuItem><Home />Home</DropdownMenuItem>
           <DropdownMenuItem><Plus />New workspace</DropdownMenuItem>
