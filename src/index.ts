@@ -1,5 +1,6 @@
 export * from "./alert-dialog.js";
 export * from "./app-shell.js";
+export * from "./app-theme.js";
 export * from "./avatar.js";
 export * from "./badge.js";
 export * from "./breadcrumb.js";
@@ -75,6 +76,7 @@ export * from "./table.js";
 export * from "./tabs.js";
 export * from "./tag-chips.js";
 export * from "./textarea.js";
+export * from "./theme-editor.js";
 export * from "./theme-select.js";
 export * from "./time-field.js";
 export * from "./toggle.js";
