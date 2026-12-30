@@ -91,6 +91,8 @@
     "FileDropOverlay": "../groups/forms.md",
     "UploadRow": "../groups/feedback.md",
     "FileName": "../groups/layout.md",
+    "FileGrid": "../groups/layout.md",
+    "FileViewSwitch": "../groups/actions.md",
     "Calendar": "../groups/forms.md",
     "ContextMenu": "../groups/actions.md",
     "Combobox": "../groups/forms.md",
@@ -99,6 +101,7 @@
   },
   "componentSrcMap": {
     "PageBody": null,
+    "FileTile": null,
     "AlertDialogAction": null,
     "AlertDialogCancel": null,
     "AlertDialogContent": null,
