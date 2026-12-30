@@ -22,8 +22,8 @@ function CheckboxField({
   return (
     <div className={cn("flex items-start gap-3", className)}>
       <Checkbox id={id} className="mt-0.5" checked={checked} onCheckedChange={(v) => onCheckedChange(v === true)} />
-      <div className="grid gap-1">
-        <Label htmlFor={id}>{label}</Label>
+      <div className="grid gap-1 wrap-anywhere">
+        <Label htmlFor={id} className="leading-5">{label}</Label>
         {description && <p className="text-xs text-muted-foreground">{description}</p>}
       </div>
     </div>
