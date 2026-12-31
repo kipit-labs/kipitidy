@@ -55,6 +55,11 @@ function Bar({ forms, dirty }: { forms: ReadonlyMap<string, Form>; dirty: [strin
   const queue = useRef<string[]>([]);
   const wasSaving = useRef(false);
   const savedAt = useRef(0);
+  const save = (ids: string[]) => {
+    // Counts as saved from here on: a save can end before a render ever shows it saving.
+    savedAt.current = Date.now();
+    queue.current = ids.length && submit(ids[0]) ? ids : [];
+  };
   const saving = [...forms.values()].some((f) => f.saving);
 
   useEffect(() => {
@@ -64,7 +69,7 @@ function Bar({ forms, dirty }: { forms: ReadonlyMap<string, Form>; dirty: [strin
     if (!current || saving || forms.get(current)?.dirty) return;
     // A form gets clean a render or two after its save. Later, that save failed and the edit was undone by hand.
     const saved = Date.now() - savedAt.current < 1000;
-    queue.current = saved && rest.length && submit(rest[0]) ? rest : [];
+    save(saved ? rest : []);
   }, [forms, saving]);
 
   // Kept mounted, as it was, after the last form gets clean, until the exit animation ends.
@@ -109,10 +114,7 @@ function Bar({ forms, dirty }: { forms: ReadonlyMap<string, Form>; dirty: [strin
           type="button"
           size="sm"
           loading={saving}
-          onClick={() => {
-            const ids = dirty.map(([id]) => id);
-            if (submit(ids[0])) queue.current = ids;
-          }}
+          onClick={() => save(dirty.map(([id]) => id))}
         >
           {label}
         </Button>
