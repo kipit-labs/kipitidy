@@ -34,7 +34,7 @@ function SidebarFold({
   const [beside, setBeside] = React.useState(false)
   if (icon && !isMobile && state === "collapsed")
     return (
-      <SidebarGroup data-slot="sidebar-fold" className="py-0">
+      <SidebarGroup data-slot="sidebar-fold" className="animate-in duration-200 fade-in-0 py-0">
         <Popover open={beside} onOpenChange={setBeside}>
           <PopoverTrigger asChild>
             {/* No tooltip while open: it would say the group's name over the group. */}
@@ -57,7 +57,7 @@ function SidebarFold({
     )
   return (
     <Collapsible data-slot="sidebar-fold" open={open || (!isMobile && state === "collapsed")} onOpenChange={setOpen} className="group/fold">
-      <SidebarGroup className="py-0">
+      <SidebarGroup className="animate-in duration-200 fade-in-0 py-0">
         <CollapsibleTrigger asChild>
           <SidebarMenuButton className="text-muted-foreground group-data-[collapsible=icon]:hidden">
             {label}

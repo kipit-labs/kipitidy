@@ -96,22 +96,27 @@ function TooltipContent({
   )
 }
 
-/** Wraps one element in a tooltip, in place of a native title. No content, no tooltip. */
+/**
+ * Wraps one element in a tooltip, in place of a native title. No content, no tooltip. When the tooltip comes and goes,
+ * use `disabled`: the element stays mounted, so it keeps its focus and its transitions.
+ */
 function Tip({
   content,
   children,
   side,
+  disabled,
 }: {
   content?: React.ReactNode
   children: React.ReactElement
   side?: React.ComponentProps<typeof TooltipPrimitive.Content>["side"]
+  disabled?: boolean
 }) {
   if (!content) return children
   const named = content === (children.props as { "aria-label"?: string })["aria-label"]
   return (
     <Tooltip>
       <TooltipTrigger asChild>{named ? <Undescribed>{children}</Undescribed> : children}</TooltipTrigger>
-      <TooltipContent side={side}>{content}</TooltipContent>
+      {!disabled && <TooltipContent side={side}>{content}</TooltipContent>}
     </Tooltip>
   )
 }
