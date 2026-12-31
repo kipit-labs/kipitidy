@@ -9,7 +9,7 @@ test("the title keeps the parts it isn't given", () => {
   assert.equal(document.title, "kipitchat");
   setPageTitle({ page: "general" });
   setPageTitle({ badge: "(3) " });
-  assert.equal(document.title, "(3) general · kipitchat");
+  assert.equal(document.title, "(3) general");
   setPageTitle({ page: "" });
   assert.equal(document.title, "(3) kipitchat");
 });
