@@ -62,6 +62,7 @@ export * from "./sentence.js";
 export * from "./separator.js";
 export * from "./settings-group.js";
 export * from "./sheet.js";
+export * from "./side-tabs.js";
 export * from "./sidebar-brand.js";
 export * from "./sidebar-switcher.js";
 export * from "./sidebar-user.js";

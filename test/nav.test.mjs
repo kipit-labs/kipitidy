@@ -1,0 +1,47 @@
+// Runs on dist/, in plain Node: `pnpm build && pnpm test`. Folding, the phone's picker and the keyboard were checked in a browser.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createElement as h } from "react";
+import { html } from "./kit.mjs";
+
+const { AppShell } = await import("../dist/app-shell.js");
+const { SideTabs } = await import("../dist/side-tabs.js");
+const { TabsContent } = await import("../dist/tabs.js");
+
+const Icon = () => h("svg");
+const nav = (active, fold = true) => [
+  { items: [{ label: "Overview", icon: Icon, href: "/", active: active === "/" }] },
+  { label: "Admin", fold, items: [{ label: "People", icon: Icon, href: "/admin", active: active === "/admin", tab: false }] },
+];
+const sidebar = (...args) => html(AppShell, { nav: nav(...args) });
+
+test("a folding group is closed, and says so on its button", () => {
+  const markup = sidebar("/");
+  assert.match(markup, /<button[^>]*aria-expanded="false"[^>]*>Admin/);
+  assert.doesNotMatch(markup, /href="\/admin"/);
+});
+
+test("it is open on one of its pages", () => {
+  const markup = sidebar("/admin");
+  assert.match(markup, /<button[^>]*aria-expanded="true"[^>]*>Admin/);
+  assert.match(markup, /<a [^>]*href="\/admin"[^>]*aria-current="page"|<a [^>]*aria-current="page"[^>]*href="\/admin"/);
+});
+
+test("a group that doesn't fold always shows its pages, under a plain label", () => {
+  const markup = sidebar("/", false);
+  assert.match(markup, /href="\/admin"/);
+  assert.doesNotMatch(markup, /<button[^>]*>Admin/);
+});
+
+test("SideTabs names its menu and its picker, and shows the chosen panel", () => {
+  const markup = html(
+    SideTabs,
+    { label: "Settings", value: "members", onValueChange() {}, groups: [{ tabs: [{ value: "general", label: "General", icon: Icon }] }, { title: "People", tabs: [{ value: "members", label: "Members", icon: Icon }] }] },
+    h(TabsContent, { value: "general" }, "The name"),
+    h(TabsContent, { value: "members" }, "Everyone")
+  );
+  assert.match(markup, /role="tablist"[^>]*aria-label="Settings"|aria-label="Settings"[^>]*role="tablist"/);
+  assert.match(markup, /role="combobox"[^>]*aria-label="Settings"|aria-label="Settings"[^>]*role="combobox"/);
+  assert.match(markup, /aria-orientation="vertical"/);
+  assert.ok(markup.includes("Everyone") && !markup.includes("The name"));
+});

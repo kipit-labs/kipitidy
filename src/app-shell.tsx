@@ -3,8 +3,9 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
-import { MenuIcon } from "lucide-react"
+import { ChevronRightIcon, MenuIcon } from "lucide-react"
 
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js"
 import {
   Sidebar,
   SidebarContent,
@@ -43,7 +44,13 @@ type AppShellItem = {
   tab?: boolean
 }
 
-type AppShellGroup = { label?: React.ReactNode; items: AppShellItem[] }
+type AppShellGroup = {
+  label?: React.ReactNode
+  /** Folds under its label, closed unless the page is one of its own: for setup pages, not everyday ones. The icon rail
+   * and the phone's "More" sheet show its items all the time. Needs a label. */
+  fold?: boolean
+  items: AppShellItem[]
+}
 
 /**
  * Renders one nav link with the app's router; spread nothing, the shell styles it through `Slot`. Prefer `Link` over
@@ -153,16 +160,7 @@ function AppShell({
           <SidebarContent>
             <nav aria-label={navLabel}>
               {groups.map((group, i) => (
-                <SidebarGroup key={i}>
-                  {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      {group.items.map((item) => (
-                        <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
+                <SidebarNavGroup key={i} group={group} renderLink={renderLink} />
               ))}
             </nav>
           </SidebarContent>
@@ -183,6 +181,45 @@ function AppShell({
         />
       )}
     </SidebarProvider>
+  )
+}
+
+function SidebarNavGroup({ group, renderLink }: { group: AppShellGroup; renderLink: AppShellRenderLink }) {
+  const { isMobile, state } = useSidebar()
+  const here = group.items.some(isHighlighted)
+  const [open, setOpen] = React.useState(here)
+  // Coming to one of its pages by a link elsewhere shows where that page is.
+  React.useEffect(() => {
+    if (here) setOpen(true)
+  }, [here])
+  const menu = (
+    <SidebarGroupContent>
+      <SidebarMenu>
+        {group.items.map((item) => (
+          <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
+        ))}
+      </SidebarMenu>
+    </SidebarGroupContent>
+  )
+  if (!group.fold || isMobile)
+    return (
+      <SidebarGroup>
+        {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+        {menu}
+      </SidebarGroup>
+    )
+  return (
+    <Collapsible open={open || state === "collapsed"} onOpenChange={setOpen} className="group/fold">
+      <SidebarGroup className="py-0">
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton className="text-muted-foreground group-data-[collapsible=icon]:hidden">
+            {group.label}
+            <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/fold:rotate-90" />
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+        <CollapsibleContent>{menu}</CollapsibleContent>
+      </SidebarGroup>
+    </Collapsible>
   )
 }
 
