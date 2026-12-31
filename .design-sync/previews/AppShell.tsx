@@ -7,7 +7,7 @@ const nav = [
     { href: '#servers', label: 'Servers', icon: Server },
     { href: '#databases', label: 'Databases', icon: Database },
   ] },
-  { label: 'Settings', items: [{ href: '#settings', label: 'Settings', icon: Settings, tab: false }] },
+  { label: 'Admin', fold: true, items: [{ href: '#settings', label: 'Settings', icon: Settings, tab: false }] },
 ];
 export const Default = () => (
   <AppShell nav={nav} header={<span className="px-2 pt-1 font-display text-lg font-bold">acme</span>} footer={<span className="px-2 text-sm">jane@example.com</span>} className="p-6">

@@ -26,6 +26,7 @@
     "Checkbox": "../groups/forms.md",
     "Switch": "../groups/forms.md",
     "Tabs": "../groups/navigation.md",
+    "SideTabs": "../groups/navigation.md",
     "Breadcrumb": "../groups/navigation.md",
     "Sidebar": "../groups/navigation.md",
     "Card": "../groups/layout.md",
@@ -319,6 +320,10 @@
     },
     "Tabs": {
       "cardMode": "column"
+    },
+    "SideTabs": {
+      "cardMode": "single",
+      "viewport": "900x260"
     },
     "Stepper": {
       "cardMode": "column"
