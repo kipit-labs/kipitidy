@@ -51,6 +51,8 @@ export * from "./otp-input.js";
 export * from "./page-focus.js";
 export * from "./page-header.js";
 export * from "./page-title.js";
+export * from "./pane-layout.js";
+export * from "./panes.js";
 export * from "./person-avatar.js";
 export * from "./person-row.js";
 export * from "./popover.js";
