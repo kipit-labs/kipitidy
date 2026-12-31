@@ -109,6 +109,17 @@ function Panes<T>({
   const shown = resizing ?? layout
   const panes = paneList(shown)
   const { panes: places, splits } = placePanes(shown)
+  // Kept while a pane or a line is dragged: drawing every content at each step makes the pointer run ahead.
+  const contents = React.useMemo(
+    () =>
+      new Map(
+        paneList(layout).map((p) => {
+          const pane = { ...p, setValue: (value: T) => onLayoutChange(mapPanes(layout, (q) => (q.id === p.id ? { ...q, value } : q))!) }
+          return [p.id, { title: title?.(pane), content: children(pane) }]
+        })
+      ),
+    [layout, onLayoutChange, title, children]
+  )
   const [drag, setDrag] = React.useState<{ id: number; x: number; y: number; drop: Drop | null } | null>(null)
   const pressed = React.useRef<{ id: number; x: number; y: number } | null>(null)
   const [status, setStatus] = React.useState("")
@@ -223,7 +234,6 @@ function Panes<T>({
       {/* Always in the order they were opened: moved in the page, a pane would lose its scroll and jump instead of gliding. */}
       {[...panes].sort((a, b) => a.id - b.id).map((p) => {
         const name = paneLabel(p.value)
-        const pane = { ...p, setValue: (value: T) => onLayoutChange(mapPanes(layout, (q) => (q.id === p.id ? { ...q, value } : q))!) }
         return (
           <section
             key={p.id}
@@ -270,7 +280,7 @@ function Panes<T>({
                   <GripVerticalIcon className="size-3.5" />
                 </button>
               )}
-              <div className="flex min-w-0 flex-1 items-center gap-1.5">{title ? title(pane) : <span className="truncate px-1 text-sm font-medium">{name}</span>}</div>
+              <div className="flex min-w-0 flex-1 items-center gap-1.5">{title ? contents.get(p.id)!.title : <span className="truncate px-1 text-sm font-medium">{name}</span>}</div>
               <div className="flex shrink-0 text-muted-foreground">
                 {!stacked && (
                   <Button variant="ghost" size="icon-sm" title={say.openBeside} onClick={() => open(p, "right")}>
@@ -287,7 +297,7 @@ function Panes<T>({
                 )}
               </div>
             </header>
-            <div className="flex min-h-0 flex-1 flex-col">{children(pane)}</div>
+            <div className="flex min-h-0 flex-1 flex-col">{contents.get(p.id)!.content}</div>
           </section>
         )
       })}
@@ -337,7 +347,7 @@ function Panes<T>({
             >
               <span
                 className={cn(
-                  "rounded-full bg-border transition-[width,height,background-color] duration-200 group-hover/line:bg-ring group-focus-visible/line:bg-ring group-active/line:bg-ring motion-reduce:transition-none",
+                  "rounded-full bg-border transition-[width,height,background-color] duration-100 group-hover/line:bg-ring group-focus-visible/line:bg-ring group-active/line:bg-ring motion-reduce:transition-none",
                   row ? "h-8 w-0.75 group-hover/line:h-14 group-active/line:h-14" : "h-0.75 w-8 group-hover/line:w-14 group-active/line:w-14"
                 )}
               />
