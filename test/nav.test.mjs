@@ -55,13 +55,15 @@ test("SideTabs folds only with a key, keeping its tabs' names for screen readers
   assert.match(folded, /role="tab"[^>]*aria-label="General"|aria-label="General"[^>]*role="tab"/);
 });
 
-test("SideTabs centers its icons once folded", () => {
-  const tab = (startFolded) =>
-    html(SideTabs, { label: "Settings", value: "general", onValueChange() {}, foldKey: "menu", startFolded, groups: [{ tabs: [{ value: "general", label: "General", icon: Icon }] }] }).match(/<button[^>]*role="tab"[^>]*>/)[0];
-  assert.match(tab(true), /tabs-list:justify-center/);
-  // The vertical tabs' own alignment outweighs a plain justify-center.
-  assert.doesNotMatch(tab(true), /tabs-list:justify-start/);
-  assert.match(tab(false), /tabs-list:justify-start/);
+test("SideTabs keeps its icons in place and its texts mounted when it folds, so that it can slide", () => {
+  const menu = (startFolded) =>
+    html(SideTabs, { label: "Settings", value: "general", onValueChange() {}, foldKey: "menu", startFolded, groups: [{ title: "People", tabs: [{ value: "general", label: "General", icon: Icon }] }] });
+  const tab = (markup) => markup.match(/<button[^>]*role="tab"[^>]*>/)[0].match(/class="([^"]*)"/)[1];
+  // 1px border + 9px + a 16px icon + 9px + 1px: centered in the folded menu's 36px.
+  assert.match(tab(menu(true)), /px-\[9px\]/);
+  assert.equal(tab(menu(true)), tab(menu(false)));
+  assert.match(menu(true), /<span[^>]*opacity-0[^>]*>General<\/span>/);
+  assert.match(menu(true), /<p aria-hidden="true"[^>]*>People/);
 });
 
 test("tabs take their direction from their own list, not from vertical tabs around them", () => {

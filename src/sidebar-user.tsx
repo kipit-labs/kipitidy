@@ -34,11 +34,11 @@ function SidebarUser({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton data-slot="sidebar-user" variant="outline" size="lg" tooltip={person.name} aria-label={label}>
               <PersonAvatar person={person} src={src} className="size-8" />
-              <span className="min-w-0 flex-1 leading-tight group-data-[collapsible=icon]:hidden">
+              <span className="min-w-0 flex-1 animate-in duration-200 fade-in-0 leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="block truncate font-medium">{person.name}</span>
                 {detail && <span className="block truncate text-xs text-muted-foreground">{detail}</span>}
               </span>
-              <ChevronsUpDownIcon className="text-muted-foreground group-data-[collapsible=icon]:hidden" />
+              <ChevronsUpDownIcon className="animate-in duration-200 fade-in-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56">

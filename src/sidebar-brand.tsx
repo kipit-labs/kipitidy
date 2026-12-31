@@ -28,8 +28,8 @@ function SidebarBrand({
       {...props}
     >
       <span className="flex size-7 shrink-0 *:size-full *:object-contain">{logo}</span>
-      <span className="truncate group-data-[collapsible=icon]:hidden">{name}</span>
-      <span className="shrink-0 font-sans text-xs font-normal text-muted-foreground tabular-nums group-data-[collapsible=icon]:hidden">
+      <span className="truncate animate-in duration-200 fade-in-0 group-data-[collapsible=icon]:hidden">{name}</span>
+      <span className="shrink-0 animate-in duration-200 fade-in-0 font-sans text-xs font-normal text-muted-foreground tabular-nums group-data-[collapsible=icon]:hidden">
         v{version}
       </span>
     </div>

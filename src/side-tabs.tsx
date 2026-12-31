@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronsLeftIcon, ChevronsRightIcon } from "lucide-react"
+import { ChevronsLeftIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { Button } from "./button.js"
@@ -43,6 +43,9 @@ function SideTabs({
     if (foldKey) localStorage.setItem(foldKey, folded ? "unfolded" : "folded")
     setFolded(!folded)
   }
+  const foldLabel = folded ? "Unfold menu" : "Fold menu"
+  // Folding slides: the icons stay where they are, the texts stay mounted and fade while the menu's edge covers them.
+  const text = cn("transition-opacity duration-200 motion-reduce:transition-none", folded && "opacity-0")
   return (
     <Tabs
       data-slot="side-tabs"
@@ -70,21 +73,31 @@ function SideTabs({
           ))}
         </SelectContent>
       </Select>
-      <div className={cn("sticky top-4 shrink-0 self-start max-md:hidden", folded ? "w-9" : "w-40")}>
+      <div className={cn("sticky top-4 shrink-0 self-start transition-[width] duration-200 ease-out motion-reduce:transition-none max-md:hidden", folded ? "w-9" : "w-40")}>
         <TabsList variant="line" aria-label={label} className="w-full items-stretch justify-start p-0">
           {groups.map((group, i) => (
-            <div key={i} role="presentation" className={cn("flex flex-col", i > 0 && (folded ? "mt-1.5 border-t pt-1.5" : "mt-3"))}>
-              {group.title && !folded && <p className="px-2.5 pb-1 text-xs text-muted-foreground">{group.title}</p>}
+            <div key={i} role="presentation" className={cn("flex flex-col", i > 0 && "mt-1.5 border-t pt-1.5 transition-[border-color] duration-200 motion-reduce:transition-none", i > 0 && !folded && "border-transparent")}>
+              {group.title && (
+                <p
+                  aria-hidden={folded}
+                  className={cn(
+                    "overflow-hidden px-2.5 text-xs whitespace-nowrap text-muted-foreground transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none",
+                    folded ? "h-0 opacity-0" : "h-5"
+                  )}
+                >
+                  {group.title}
+                </p>
+              )}
               {group.tabs.map(({ value: tab, label, icon: Icon }) => (
-                <Tip key={tab} content={folded ? label : undefined} side="right">
+                <Tip key={tab} content={label} disabled={!folded} side="right">
                   {/* The tooltip's data-state replaces the tab's: the shown one is marked here. */}
                   <TabsTrigger
                     value={tab}
                     aria-label={label}
-                    className={cn("h-8 flex-none gap-2.5 px-2.5 after:hidden hover:bg-muted/60", folded && "group-data-vertical/tabs-list:justify-center px-0", tab === value && "bg-muted! text-foreground!")}
+                    className={cn("h-8 flex-none gap-2.5 overflow-hidden px-[9px] after:hidden hover:bg-muted/60", tab === value && "bg-muted! text-foreground!")}
                   >
                     <Icon />
-                    {!folded && label}
+                    <span className={text}>{label}</span>
                   </TabsTrigger>
                 </Tip>
               ))}
@@ -92,16 +105,16 @@ function SideTabs({
           ))}
         </TabsList>
         {foldKey && (
-          <Tip content={folded ? "Unfold menu" : undefined} side="right">
+          <Tip content={foldLabel} disabled={!folded} side="right">
             <Button
               variant="ghost"
               size="sm"
               onClick={fold}
-              aria-label={folded ? "Unfold menu" : undefined}
-              className={cn("mt-3 text-muted-foreground", folded ? "w-9 px-0" : "w-full justify-start px-2.5")}
+              aria-label={foldLabel}
+              className="mt-3 w-full justify-start overflow-hidden px-[9px] text-muted-foreground"
             >
-              {folded ? <ChevronsRightIcon /> : <ChevronsLeftIcon />}
-              {!folded && "Fold menu"}
+              <ChevronsLeftIcon className={cn("transition-transform duration-200 motion-reduce:transition-none", folded && "rotate-180")} />
+              <span className={text}>Fold menu</span>
             </Button>
           </Tip>
         )}
