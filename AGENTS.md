@@ -16,10 +16,12 @@ in `web/app`, `web/accounts` and `web/social`. So do apps outside the org.
 - `recharts` is an optional peer: the app passes its own charts into `ChartContainer`, so both must share one copy;
   apps without charts don't install it. Same for CodeMirror (`@codemirror/*`, `@lezer/highlight`) and `HtmlEditor`:
   two copies of `@codemirror/state` break its extensions.
+- The apps' demos: `src/demo-*.ts` (reached by file, not in `src/index.ts`) and the Go module in `demo/`, released
+  together under one version. A change to what crosses between the two (`kipitReady`, the answers) is breaking.
 - A renamed or removed export, prop or token is breaking: `feat!:` / `fix!:`, and the PR says what each app that uses it must
   change (grep them all, not only kipitiny). `@kipit-labs/accounts` and `@kipit-labs/social` accept any version below
   1.0.0, so nothing warns their users about a breaking minor: check those two first.
 - The Claude Design sync lives in `.design-sync/` (read its `NOTES.md` before touching it).
 
 ## Commands
-`pnpm build` / `pnpm test` (runs on `dist/`) / `pnpm typecheck` / `pnpm design:build`. Workflows for features, fixes and releases: `.agents/skills/{feature,fix,release}/SKILL.md` (plain markdown, any agent can follow them).
+`pnpm build` / `pnpm test` (runs on `dist/`) / `pnpm test:go` (`demo/`) / `pnpm typecheck` / `pnpm design:build`. Workflows for features, fixes and releases: `.agents/skills/{feature,fix,release}/SKILL.md` (plain markdown, any agent can follow them).

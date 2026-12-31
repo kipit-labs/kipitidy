@@ -55,6 +55,7 @@ Tags are bare semver, no `v` prefix: `0.6.0`, not `v0.6.0`.
 7. **Bump the apps** (ask which first; a breaking release needs every app it touches). For kipitiny: in a worktree on `fix/kipitidy-X.Y.Z` (`feat/...` when kipitiny needs code
    changes for a breaking release), `cd web && pnpm add @kipit-labs/kipitidy@X.Y.Z`, apply the breaking changes,
    `pnpm build`, then a PR `fix(deps): kipitidy X.Y.Z` (or `feat: ...`) whose body links the kipitidy release.
+   An app with a demo moves its Go half too: `go get github.com/kipit-labs/kipitidy/demo@vX.Y.Z`, the same version.
    Same for the other apps; in kipitid, `web/accounts` and `web/social` list the kit as a peer dependency too.
 
 ## If something goes wrong
