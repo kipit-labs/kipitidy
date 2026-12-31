@@ -54,3 +54,12 @@ test("SideTabs folds only with a key, keeping its tabs' names for screen readers
   assert.match(folded, /aria-label="Unfold menu"/);
   assert.match(folded, /role="tab"[^>]*aria-label="General"|aria-label="General"[^>]*role="tab"/);
 });
+
+test("SideTabs centers its icons once folded", () => {
+  const tab = (startFolded) =>
+    html(SideTabs, { label: "Settings", value: "general", onValueChange() {}, foldKey: "menu", startFolded, groups: [{ tabs: [{ value: "general", label: "General", icon: Icon }] }] }).match(/<button[^>]*role="tab"[^>]*>/)[0];
+  assert.match(tab(true), /tabs:justify-center/);
+  // The vertical tabs' own alignment outweighs a plain justify-center.
+  assert.doesNotMatch(tab(true), /tabs:justify-start/);
+  assert.match(tab(false), /tabs:justify-start/);
+});
