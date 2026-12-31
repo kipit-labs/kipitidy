@@ -6,7 +6,7 @@ import { html } from "./kit.mjs";
 
 const { AppShell } = await import("../dist/app-shell.js");
 const { SideTabs } = await import("../dist/side-tabs.js");
-const { TabsContent } = await import("../dist/tabs.js");
+const { Tabs, TabsContent, TabsList, TabsTrigger } = await import("../dist/tabs.js");
 
 const Icon = () => h("svg");
 const nav = (active, fold = true) => [
@@ -58,8 +58,21 @@ test("SideTabs folds only with a key, keeping its tabs' names for screen readers
 test("SideTabs centers its icons once folded", () => {
   const tab = (startFolded) =>
     html(SideTabs, { label: "Settings", value: "general", onValueChange() {}, foldKey: "menu", startFolded, groups: [{ tabs: [{ value: "general", label: "General", icon: Icon }] }] }).match(/<button[^>]*role="tab"[^>]*>/)[0];
-  assert.match(tab(true), /tabs:justify-center/);
+  assert.match(tab(true), /tabs-list:justify-center/);
   // The vertical tabs' own alignment outweighs a plain justify-center.
-  assert.doesNotMatch(tab(true), /tabs:justify-start/);
-  assert.match(tab(false), /tabs:justify-start/);
+  assert.doesNotMatch(tab(true), /tabs-list:justify-start/);
+  assert.match(tab(false), /tabs-list:justify-start/);
+});
+
+test("tabs take their direction from their own list, not from vertical tabs around them", () => {
+  const markup = html(
+    SideTabs,
+    { label: "Service", value: "settings", onValueChange() {}, groups: [{ tabs: [{ value: "settings", label: "Settings", icon: Icon }] }] },
+    h(TabsContent, { value: "settings" }, h(Tabs, { defaultValue: "general" }, h(TabsList, null, h(TabsTrigger, { value: "general" }, "General"))))
+  );
+  const [outer, inner] = markup.match(/<[^>]*role="tablist"[^>]*>/g);
+  assert.match(outer, /data-orientation="vertical"/);
+  assert.match(inner, /data-orientation="horizontal"/);
+  // Any Tabs around would match group-data-*/tabs.
+  assert.doesNotMatch(markup, /group-data-(vertical|horizontal)\/tabs:/);
 });
