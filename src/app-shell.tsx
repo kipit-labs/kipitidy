@@ -3,9 +3,8 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
-import { ChevronRightIcon, MenuIcon } from "lucide-react"
+import { MenuIcon } from "lucide-react"
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible.js"
 import {
   Sidebar,
   SidebarContent,
@@ -22,6 +21,7 @@ import {
   SidebarProvider,
   useSidebar,
 } from "./sidebar.js"
+import { SidebarFold } from "./sidebar-fold.js"
 import { TooltipProvider } from "./tooltip.js"
 import { useIsMobile } from "./use-mobile.js"
 
@@ -185,41 +185,25 @@ function AppShell({
 }
 
 function SidebarNavGroup({ group, renderLink }: { group: AppShellGroup; renderLink: AppShellRenderLink }) {
-  const { isMobile, state } = useSidebar()
-  const here = group.items.some(isHighlighted)
-  const [open, setOpen] = React.useState(here)
-  // Coming to one of its pages by a link elsewhere shows where that page is.
-  React.useEffect(() => {
-    if (here) setOpen(true)
-  }, [here])
+  const { isMobile } = useSidebar()
   const menu = (
-    <SidebarGroupContent>
-      <SidebarMenu>
-        {group.items.map((item) => (
-          <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
-        ))}
-      </SidebarMenu>
-    </SidebarGroupContent>
+    <SidebarMenu>
+      {group.items.map((item) => (
+        <SidebarNavItem key={item.href} item={item} renderLink={renderLink} />
+      ))}
+    </SidebarMenu>
   )
-  if (!group.fold || isMobile)
+  if (group.fold && !isMobile)
     return (
-      <SidebarGroup>
-        {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+      <SidebarFold label={group.label} active={group.items.some(isHighlighted)}>
         {menu}
-      </SidebarGroup>
+      </SidebarFold>
     )
   return (
-    <Collapsible open={open || state === "collapsed"} onOpenChange={setOpen} className="group/fold">
-      <SidebarGroup className="py-0">
-        <CollapsibleTrigger asChild>
-          <SidebarMenuButton className="text-muted-foreground group-data-[collapsible=icon]:hidden">
-            {group.label}
-            <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/fold:rotate-90" />
-          </SidebarMenuButton>
-        </CollapsibleTrigger>
-        <CollapsibleContent>{menu}</CollapsibleContent>
-      </SidebarGroup>
-    </Collapsible>
+    <SidebarGroup>
+      {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+      <SidebarGroupContent>{menu}</SidebarGroupContent>
+    </SidebarGroup>
   )
 }
 
