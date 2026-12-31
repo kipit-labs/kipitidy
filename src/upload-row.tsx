@@ -13,7 +13,7 @@ type UploadRowProps = {
   state: UploadState
   /** 0 to 100. */
   progress: number
-  /** The line under the bar: "6.1 of 9.8 GB · 48 MB/s · 1 min left", why it failed, where it went. */
+  /** The line under the bar: "6.1 of 9.8 GB, 48 MB/s, 1 min left", why it failed, where it went. */
   status?: React.ReactNode
   /** The file's kind; a plain file icon by default. */
   icon?: React.ReactNode
