@@ -81,7 +81,7 @@ function SideTabs({
                   <TabsTrigger
                     value={tab}
                     aria-label={label}
-                    className={cn("h-8 flex-none gap-2.5 px-2.5 after:hidden hover:bg-muted/60", folded && "justify-center px-0", tab === value && "bg-muted! text-foreground!")}
+                    className={cn("h-8 flex-none gap-2.5 px-2.5 after:hidden hover:bg-muted/60", folded && "group-data-vertical/tabs:justify-center px-0", tab === value && "bg-muted! text-foreground!")}
                   >
                     <Icon />
                     {!folded && label}
