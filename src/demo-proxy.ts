@@ -38,7 +38,7 @@ async function ask({ request, clientId }: FetchEvent) {
 }
 
 /**
- * Hands each page's requests to /api to the server that page runs, images and downloads included, and finds under the
+ * Hands each page's requests to /api, and kipitid's to /oidc, to the server that page runs, images and downloads included, and finds under the
  * demo's folder the files the app asks for at the root. page is the file an address of the app opens, own the app's
  * answer to a request it has another for.
  */
@@ -59,7 +59,7 @@ export function serveDemo({ page = (_url, base) => base, own }: {
     }
     const mine = own?.(e.request, url, base);
     if (mine) e.respondWith(mine);
-    else if (url.pathname.startsWith("/api/")) e.respondWith(ask(e));
+    else if (/^\/(api|oidc)\//.test(url.pathname)) e.respondWith(ask(e));
     else if (!url.pathname.startsWith(base)) e.respondWith(fetch(base + url.pathname.slice(1)));
   });
 }
