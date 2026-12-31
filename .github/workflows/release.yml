@@ -1,5 +1,5 @@
 # Merging a change of package.json's version (a release PR) into main tags that
-# commit 1.2.3, publishes @kipit-labs/kipitidy@1.2.3 to npm and creates the
+# commit 1.2.3 (and demo/v1.2.3, its Go module), publishes @kipit-labs/kipitidy@1.2.3 to npm and creates the
 # GitHub release. npm trusted publishing (OIDC): no token, provenance included.
 name: release
 
@@ -32,7 +32,8 @@ jobs:
           echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::version $v is not X.Y.Z"; exit 1; }
           last=$(git tag -l '[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -1)
           test -z "$last" || test "$(printf '%s\n%s\n' "$last" "$v" | sort -V | tail -1)" = "$v" || { echo "::error::$v is not above $last"; exit 1; }
-          git tag "$v" && git push origin "$v"
+          # demo/ is a Go module, whose versions are the tags demo/v1.2.3: always the package's.
+          git tag "$v" && git tag "demo/v$v" && git push --atomic origin "$v" "demo/v$v"
       - uses: pnpm/action-setup@v4
         if: steps.tag.outputs.skip != 'true'
       - uses: actions/setup-node@v5

@@ -34,7 +34,8 @@
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build",
     "design:build": "node .design-sync/build-pkg.mjs",
-    "test": "node --test"
+    "test": "node --test 'test/*.test.mjs'",
+    "test:go": "cd demo && go vet ./... && GOOS=js GOARCH=wasm go vet ./... && GOOS=js GOARCH=wasm go test -exec=\"env -i PATH=$PATH bash $(go env GOROOT)/lib/wasm/go_js_wasm_exec\" ./..."
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -26,3 +26,9 @@ jobs:
       - run: pnpm test
       - run: pnpm design:build # the Claude Design sync package still builds
       - run: npm pack --dry-run
+      # demo/, the Go half of the apps' demos, runs in WebAssembly alone.
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: demo/go.mod
+          cache: false # no dependencies
+      - run: pnpm test:go
