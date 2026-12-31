@@ -45,3 +45,12 @@ test("SideTabs names its menu and its picker, and shows the chosen panel", () =>
   assert.match(markup, /aria-orientation="vertical"/);
   assert.ok(markup.includes("Everyone") && !markup.includes("The name"));
 });
+
+test("SideTabs folds only with a key, keeping its tabs' names for screen readers", () => {
+  const props = { label: "Settings", value: "general", onValueChange() {}, groups: [{ title: "People", tabs: [{ value: "general", label: "General", icon: Icon }] }] };
+  assert.doesNotMatch(html(SideTabs, { ...props, startFolded: true }), /Unfold menu|Fold menu/);
+  assert.match(html(SideTabs, { ...props, foldKey: "menu" }), /Fold menu/);
+  const folded = html(SideTabs, { ...props, foldKey: "menu", startFolded: true });
+  assert.match(folded, /aria-label="Unfold menu"/);
+  assert.match(folded, /role="tab"[^>]*aria-label="General"|aria-label="General"[^>]*role="tab"/);
+});

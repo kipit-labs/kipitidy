@@ -66,6 +66,7 @@
     "Popover": "../groups/overlays.md",
     "ConfirmDialog": "../groups/overlays.md",
     "DangerZone": "../groups/layout.md",
+    "Callout": "../groups/feedback.md",
     "Table": "../groups/layout.md",
     "Badge": "../groups/feedback.md",
     "PageHeader": "../groups/layout.md",
@@ -73,6 +74,7 @@
     "InstallCard": "../groups/feedback.md",
     "AppShell": "../groups/navigation.md",
     "SidebarBrand": "../groups/navigation.md",
+    "SidebarFold": "../groups/navigation.md",
     "SidebarSwitcher": "../groups/navigation.md",
     "SidebarUser": "../groups/navigation.md",
     "TopBar": "../groups/navigation.md",
@@ -357,6 +359,10 @@
       "cardMode": "column"
     },
     "SidebarSwitcher": {
+      "cardMode": "single",
+      "viewport": "900x460"
+    },
+    "SidebarFold": {
       "cardMode": "single",
       "viewport": "900x460"
     },

@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { classes, contrast, over, token } from "./kit.mjs";
 
 const { Button } = await import("../dist/button.js");
+const { Callout } = await import("../dist/callout.js");
 const AA = 4.5;
 const opacity = (cls, prefix) => Number(cls.find((c) => c.startsWith(`${prefix}bg-destructive/`)).split("/")[1]) / 100;
 const readable = (a, b, what) => assert.ok(contrast(a, b) >= AA, `${what}: ${contrast(a, b).toFixed(2)}:1`);
@@ -22,6 +23,14 @@ for (const theme of ["light", "dark"]) {
     for (const [name, under] of Object.entries(surfaces)) {
       readable(red, under, `text on ${name}`);
       for (const state of ["", "hover:"]) readable(red, over(red, under, opacity(c, state)), `${state || "at rest"} on ${name}`);
+    }
+  });
+
+  test(`${theme}: a callout's coloured title is readable`, () => {
+    for (const [tone, name] of [["warning", "warning"], ["danger", "destructive"]]) {
+      const c = classes(Callout, { tone, title: "Goes offline", icon: () => null });
+      const share = Number(c.find((x) => x.includes(`h3]:bg-${name}/`)).split("/")[1]) / 100;
+      for (const under of [popover, surfaces.background, surfaces.card]) readable(token(theme, name), over(token(theme, name), under, share), tone);
     }
   });
 
